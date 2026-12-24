@@ -1,0 +1,53 @@
+.meals {
+  padding: 0 32rpx 60rpx;
+}
+
+.day-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16rpx 0 4rpx;
+}
+.day-btn {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1rpx solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary);
+  font-size: 36rpx;
+}
+.day-text {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.summary {
+  margin-top: 20rpx;
+}
+.sum-status {
+  margin-top: 16rpx;
+  font-size: 22rpx;
+  color: var(--primary);
+}
+.sum-status.low { color: var(--warn); }
+.sum-status.over { color: var(--danger); }
+
+.meal-block {
+  margin-top: 36rpx;
+}
+.meal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.meal-title {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+.meal-list {
+  margin-top: 14rpx;
+}

@@ -1,0 +1,177 @@
+<view class="container ob">
+  <view class="ob-top">
+    <view class="dots">
+      <view wx:for="{{[0,1,2,3,4,5]}}" wx:key="*this" class="dot {{step === item ? 'on' : ''}}"></view>
+    </view>
+    <text wx:if="{{step === 0}}" class="ob-skip" bindtap="skip">跳过</text>
+    <text wx:else class="ob-count">{{step}} / 5</text>
+  </view>
+
+  <!-- 0 欢迎 -->
+  <block wx:if="{{step === 0}}">
+    <view class="ob-title">花 30 秒，算出你该吃多少</view>
+    <view class="ob-sub">不是拍脑袋定一个数字，而是根据身高体重年龄、基础代谢和活动量，推一个区间。</view>
+    <view class="card ob-card">
+      <view class="kv"><text>① 基础代谢 BMR</text><text class="bold">躺着也要消耗的热量</text></view>
+      <view class="kv"><text>② 每日总消耗 TDEE</text><text class="bold">BMR × 活动系数</text></view>
+      <view class="kv"><text>③ 热量区间</text><text class="bold">下限必须吃到，上限别超</text></view>
+      <view class="kv"><text>④ 营养素下限</text><text class="bold">蛋白质等不能少</text></view>
+    </view>
+    <view class="ob-tip">举个例子：BMR 1600 × 1.2 = 每日消耗 1920 kcal，减脂期大概每天吃 1440 – 1720 kcal。</view>
+  </block>
+
+  <!-- 1 基本信息 -->
+  <block wx:if="{{step === 1}}">
+    <view class="ob-title">先认识一下你</view>
+    <view class="ob-sub">这几项决定了你的基础代谢。</view>
+    <view class="list">
+      <view class="field">
+        <text class="field-label">性别</text>
+        <view class="seg" style="width: 240rpx">
+          <view class="seg-item {{form.sex === 'female' ? 'on' : ''}}" data-v="female" bindtap="onSex">女</view>
+          <view class="seg-item {{form.sex === 'male' ? 'on' : ''}}" data-v="male" bindtap="onSex">男</view>
+        </view>
+      </view>
+      <view class="field">
+        <text class="field-label">出生年份</text>
+        <input class="field-input" type="number" maxlength="4" value="{{form.birthYear}}" data-key="birthYear" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <text class="field-label">身高</text>
+        <input class="field-input" type="digit" value="{{form.height}}" data-key="height" bindinput="onInput" />
+        <text class="field-unit">cm</text>
+      </view>
+      <view class="field">
+        <text class="field-label">当前体重</text>
+        <input class="field-input" type="digit" value="{{form.weight}}" data-key="weight" bindinput="onInput" />
+        <text class="field-unit">kg</text>
+      </view>
+      <view class="field">
+        <text class="field-label">目标体重</text>
+        <input class="field-input" type="digit" value="{{form.targetWeight}}" data-key="targetWeight" bindinput="onInput" />
+        <text class="field-unit">kg</text>
+      </view>
+      <view class="field">
+        <text class="field-label">有手表数据吗</text>
+        <view class="seg" style="width: 320rpx">
+          <view class="seg-item {{form.hasWatch === true ? 'on' : ''}}" data-v="yes" bindtap="onWatch">有，用手表</view>
+          <view class="seg-item {{form.hasWatch === false ? 'on' : ''}}" data-v="no" bindtap="onWatch">没有，用公式</view>
+        </view>
+      </view>
+    </view>
+    <view class="ob-tip">有 Apple Watch 就选手表：下一步填手表上的平均静息能量，比公式准。</view>
+  </block>
+
+  <!-- 2 BMR -->
+  <block wx:if="{{step === 2}}">
+    <view class="ob-title">{{form.hasWatch ? '填手表的静息能量' : '基础代谢估算'}}</view>
+    <view wx:if="{{form.hasWatch}}" class="ob-sub">iPhone「健康」→ 浏览 → 活动能力 → 静息能量，看最近一周的平均值填进来。</view>
+    <view wx:else class="ob-sub">没有手表数据，用 Mifflin-St Jeor 公式按性别年龄身高体重估算。</view>
+    <view class="card ob-bmr">
+      <view class="lbl">{{form.hasWatch ? '平均静息能量' : '基础代谢 BMR'}}</view>
+      <view wx:if="{{form.hasWatch}}" class="ob-bmr-edit">
+        <input class="ob-bmr-field" type="number" value="{{form.bmrManual}}" data-key="bmrManual" bindinput="onInput" />
+        <text class="val-small">kcal</text>
+      </view>
+      <view wx:else class="ob-bmr-num">{{goals.bmr}}<text class="val-small"> kcal</text></view>
+      <view class="sub">{{form.hasWatch ? '手表的静息能量会用于「今日消耗」和热量区间' : 'Mifflin-St Jeor 公式估算'}}</view>
+    </view>
+    <view wx:if="{{form.hasWatch}}" class="ob-tip">填完下面会实时更新。之后也可以在「目标与预算」里改。</view>
+  </block>
+
+  <!-- 3 活动 -->
+  <block wx:if="{{step === 3}}">
+    <view class="ob-title">平时动得多吗</view>
+    <view class="ob-sub">活动系数决定你每天总共消耗多少。</view>
+    <view class="ob-act {{form.activity === 1.2 ? 'on' : ''}}" data-v="1.2" bindtap="onActivity">
+      <view class="flex1">
+        <view class="bold">久坐 <text class="muted small">×1.2</text></view>
+        <view class="sub">几乎不运动，办公室为主</view>
+      </view>
+      <view class="radio {{form.activity === 1.2 ? 'on' : ''}}"></view>
+    </view>
+    <view class="ob-act {{form.activity === 1.375 ? 'on' : ''}}" data-v="1.375" bindtap="onActivity">
+      <view class="flex1">
+        <view class="bold">轻度 <text class="muted small">×1.375</text></view>
+        <view class="sub">每周运动 1–3 次</view>
+      </view>
+      <view class="radio {{form.activity === 1.375 ? 'on' : ''}}"></view>
+    </view>
+    <view class="ob-act {{form.activity === 1.55 ? 'on' : ''}}" data-v="1.55" bindtap="onActivity">
+      <view class="flex1">
+        <view class="bold">中度 <text class="muted small">×1.55</text></view>
+        <view class="sub">每周运动 3–5 次</view>
+      </view>
+      <view class="radio {{form.activity === 1.55 ? 'on' : ''}}"></view>
+    </view>
+    <view class="ob-act {{form.activity === 1.725 ? 'on' : ''}}" data-v="1.725" bindtap="onActivity">
+      <view class="flex1">
+        <view class="bold">高度 <text class="muted small">×1.725</text></view>
+        <view class="sub">每周 6–7 次或体力工作</view>
+      </view>
+      <view class="radio {{form.activity === 1.725 ? 'on' : ''}}"></view>
+    </view>
+  </block>
+
+  <!-- 4 目标 -->
+  <block wx:if="{{step === 4}}">
+    <view class="ob-title">你的目标是</view>
+    <view class="ob-sub">减脂速度越快越难坚持，0.25–0.5 kg/周最稳。</view>
+    <view class="seg mt20">
+      <view class="seg-item {{form.goalType !== 'maintain' ? 'on' : ''}}" data-v="cut" bindtap="onGoalType">减脂</view>
+      <view class="seg-item {{form.goalType === 'maintain' ? 'on' : ''}}" data-v="maintain" bindtap="onGoalType">维持体重</view>
+    </view>
+    <block wx:if="{{form.goalType !== 'maintain'}}">
+      <view class="lbl mt24">每周减重目标</view>
+      <view class="chips">
+        <view class="chip {{form.rate === 0.25 ? 'on' : ''}}" data-v="0.25" bindtap="onRate">0.25 kg</view>
+        <view class="chip {{form.rate === 0.5 ? 'on' : ''}}" data-v="0.5" bindtap="onRate">0.5 kg</view>
+        <view class="chip {{form.rate === 0.75 ? 'on' : ''}}" data-v="0.75" bindtap="onRate">0.75 kg</view>
+      </view>
+    </block>
+    <view class="card mt24">
+      <view class="kv"><text>预计每日消耗</text><text class="bold">{{goals.tdee}} kcal</text></view>
+      <view class="kv"><text>预计每日缺口</text><text class="bold">{{goals.deficit}} kcal</text></view>
+    </view>
+  </block>
+
+  <!-- 5 结果 -->
+  <block wx:if="{{step === 5}}">
+    <view class="ob-title">这是你的每日区间</view>
+    <view class="ob-sub">下限是必须吃到的量，上限是尽量别超的线。</view>
+    <view class="card ob-result">
+      <view class="ob-range">{{goals.lower}} – {{goals.upper}}<text class="ob-range-unit"> kcal</text></view>
+      <view class="ob-range-sub">每天吃的热量区间</view>
+      <view class="ob-band">
+        <view class="ob-band-a"></view>
+        <view class="ob-band-dot"></view>
+        <view class="ob-band-b"></view>
+      </view>
+    </view>
+    <view class="ob-two">
+      <view class="card ob-stat">
+        <view class="ob-stat-num">{{goals.bmr}}</view>
+        <view class="ob-stat-lbl">基础代谢 BMR</view>
+      </view>
+      <view class="card ob-stat">
+        <view class="ob-stat-num">{{goals.tdee}}</view>
+        <view class="ob-stat-lbl">每日消耗 TDEE</view>
+      </view>
+    </view>
+    <view class="ob-nut-title">营养素下限（必须吃到）</view>
+    <view class="card ob-nuts">
+      <view class="ob-nut"><text class="ob-nut-l">蛋白质</text><text class="ob-nut-v">{{goals.proteinLow}} g 以上</text></view>
+      <view class="ob-nut"><text class="ob-nut-l">脂肪</text><text class="ob-nut-v">{{goals.fatLow}} g 以上</text></view>
+      <view class="ob-nut"><text class="ob-nut-l">碳水</text><text class="ob-nut-v">{{goals.carbLow}} – {{goals.carbHigh}} g</text></view>
+      <view class="ob-nut"><text class="ob-nut-l">膳食纤维</text><text class="ob-nut-v">约 {{goals.fiber}} g</text></view>
+      <view class="ob-nut"><text class="ob-nut-l">饮水</text><text class="ob-nut-v">{{goals.water}} ml</text></view>
+    </view>
+    <view class="ob-tip">之后在「我的 → 目标与预算」随时可以改。</view>
+  </block>
+
+  <view class="ob-btns">
+    <view wx:if="{{step > 0}}" class="btn btn-ghost ob-btn-back" bindtap="prev">上一步</view>
+    <view wx:if="{{step < 5}}" class="btn ob-btn-next" bindtap="next">下一步</view>
+    <view wx:else class="btn ob-btn-next {{saving ? 'btn-disabled' : ''}}" bindtap="finish">开始使用</view>
+  </view>
+</view>

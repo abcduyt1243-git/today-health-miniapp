@@ -1,0 +1,280 @@
+.fam {
+  padding-bottom: calc(40rpx + env(safe-area-inset-bottom));
+}
+
+.fam-load {
+  text-align: center;
+  color: var(--muted);
+  font-size: 26rpx;
+  padding: 60rpx 0;
+}
+
+.fam-h {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.fam-d {
+  margin-top: 12rpx;
+  font-size: 25rpx;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.fam-d2 {
+  margin-top: 6rpx;
+}
+
+.fam-btn {
+  margin-top: 24rpx;
+  width: 100%;
+}
+
+.fam-join {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+  gap: 16rpx;
+}
+
+.fam-input {
+  flex: 1;
+  height: 84rpx;
+  padding: 0 24rpx;
+  background: var(--bg2, #f4f7f5);
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  letter-spacing: 4rpx;
+  color: var(--text);
+}
+
+.fam-join-btn {
+  width: 180rpx;
+  margin: 0;
+  padding: 0;
+  height: 84rpx;
+  line-height: 84rpx;
+  font-size: 28rpx;
+}
+
+/* 家庭日报小卡 */
+.fam-rpt-top {
+  align-items: baseline;
+}
+
+.fam-rpt-date {
+  font-size: 24rpx;
+  color: var(--muted);
+}
+
+.fam-rpt-h {
+  margin-top: 12rpx;
+  font-size: 28rpx;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.fam-rpt-load {
+  color: var(--muted);
+}
+
+.fam-rpt-meta {
+  margin-top: 10rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.fam-verdict {
+  font-size: 22rpx;
+  padding: 2rpx 12rpx;
+  border-radius: 999rpx;
+  color: #fff;
+}
+
+.v-good {
+  background: #2f9e6e;
+}
+
+.v-ok {
+  background: #4d8fd6;
+}
+
+.v-warn {
+  background: #d99a2b;
+}
+
+.v-bad {
+  background: #d4553f;
+}
+
+.fam-rpt-score {
+  font-size: 24rpx;
+  color: var(--muted);
+}
+
+.fam-rpt-more {
+  margin-left: auto;
+  font-size: 22rpx;
+  color: var(--muted);
+}
+
+/* 成员 */
+.fam-count {
+  font-size: 24rpx;
+  color: var(--muted);
+}
+
+.fam-mem {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid var(--border);
+}
+
+.fam-mem:last-child {
+  border-bottom: none;
+  padding-bottom: 4rpx;
+}
+
+.fam-ava {
+  width: 76rpx;
+  height: 76rpx;
+  border-radius: 50%;
+  background: #e6f2ec;
+  color: #2f9e6e;
+  font-size: 30rpx;
+  font-weight: 600;
+  text-align: center;
+  line-height: 76rpx;
+  flex-shrink: 0;
+}
+
+.fam-ava-me {
+  background: #2f9e6e;
+  color: #fff;
+}
+
+.fam-minfo {
+  flex: 1;
+  margin-left: 20rpx;
+  min-width: 0;
+}
+
+.fam-mname {
+  font-size: 28rpx;
+  color: var(--text);
+}
+
+.fam-mline {
+  margin-top: 6rpx;
+  font-size: 23rpx;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fam-arrow {
+  font-size: 36rpx;
+  color: #c8d3cd;
+  padding-left: 12rpx;
+}
+
+/* 邀请码 */
+.fam-code {
+  margin-top: 16rpx;
+  font-size: 56rpx;
+  font-weight: 700;
+  letter-spacing: 12rpx;
+  color: var(--primary, #2f9e6e);
+  text-align: center;
+}
+
+.fam-code-t {
+  margin-top: 8rpx;
+  text-align: center;
+  font-size: 23rpx;
+  color: var(--muted);
+}
+
+.fam-btns {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 20rpx;
+}
+
+.fam-b {
+  flex: 1;
+  margin: 0;
+  font-size: 26rpx;
+}
+
+.fam-leave {
+  margin: 40rpx 0 20rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: #d4553f;
+}
+
+/* 成员详情 */
+.fam-mask {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  background: rgba(16, 40, 32, 0.4);
+  z-index: 20;
+  display: flex;
+  align-items: flex-end;
+}
+
+.fam-sheet {
+  width: 100%;
+  background: #fff;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 32rpx 32rpx calc(32rpx + env(safe-area-inset-bottom));
+}
+
+.fam-sheet-t {
+  font-size: 32rpx;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+.fam-srow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid var(--border);
+}
+
+.fam-srow:last-of-type {
+  border-bottom: none;
+}
+
+.fam-sk {
+  font-size: 26rpx;
+  color: var(--muted);
+}
+
+.fam-sv {
+  font-size: 28rpx;
+  color: var(--text);
+}
+
+.fam-stip {
+  margin-top: 18rpx;
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--muted);
+}
+
+.fam-sbtn {
+  margin-top: 20rpx;
+  width: 100%;
+}

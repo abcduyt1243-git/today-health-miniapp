@@ -1,0 +1,176 @@
+<view class="container home">
+  <view class="h-head">
+    <view class="flex1">
+      <view class="h-date">{{dateText}}</view>
+      <view class="h-sub">目标 {{targetWeight}} kg · 今日区间 {{goals.lower}}–{{goals.upper}} kcal</view>
+    </view>
+    <view class="gear" bindtap="goGoals">···</view>
+  </view>
+
+  <view class="ring-wrap">
+    <view class="ring" style="background: conic-gradient(#10B981 0 {{kcalPct}}%, #E3F1EA {{kcalPct}}% 100%)">
+      <view class="ring-inner">
+        <view class="ring-num">{{totals.kcal}}</view>
+        <view class="ring-range">区间 {{goals.lower}} – {{goals.upper}} kcal</view>
+        <view class="ring-status {{statusType}}">{{statusText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="macros">
+    <view class="macro">
+      <view class="macro-num {{totals.protein < goals.proteinLow ? 'low' : ''}}">{{totals.protein}}<text class="macro-unit">/{{goals.proteinLow}}g</text></view>
+      <view class="macro-lbl">蛋白质{{totals.protein < goals.proteinLow ? ' · 未达下限' : ''}}</view>
+    </view>
+    <view class="macro">
+      <view class="macro-num {{totals.fat < goals.fatLow ? 'low' : ''}}">{{totals.fat}}<text class="macro-unit">/{{goals.fatLow}}g</text></view>
+      <view class="macro-lbl">脂肪</view>
+    </view>
+    <view class="macro">
+      <view class="macro-num">{{totals.carb}}<text class="macro-unit">/{{goals.carbLow}}g</text></view>
+      <view class="macro-lbl">碳水</view>
+    </view>
+  </view>
+
+  <view class="grid2">
+    <view class="card card-tap g-card" bindtap="goMeals">
+      <view class="g-icon">🍚</view>
+      <view class="g-title">饮食</view>
+      <view class="g-value">{{totals.kcal}}<text class="g-unit">kcal</text></view>
+    </view>
+
+    <view class="card card-tap g-card" bindtap="goWater">
+      <view class="g-icon">💧</view>
+      <view class="g-title">饮水</view>
+      <view class="g-value">{{water}}<text class="g-unit">ml</text></view>
+    </view>
+
+    <view class="card card-tap g-card" bindtap="goSleep">
+      <view class="g-icon">😴</view>
+      <view class="g-title">睡眠</view>
+      <view class="g-value {{sleepScore ? '' : 'g-empty'}}">{{sleepScore || '—'}}<text wx:if="{{sleepScore}}" class="g-unit">分</text></view>
+    </view>
+
+    <view class="card card-tap g-card" bindtap="showBurn">
+      <view class="g-icon">🔥</view>
+      <view class="g-title">消耗<text wx:if="{{burnMode === 'measured'}}" class="g-tag">实测</text><text wx:elif="{{burnMode === 'partial'}}" class="g-tag g-tag-warn">部分</text><text wx:else class="g-tag g-tag-muted">估算</text></view>
+      <view class="g-value">{{burnTotal}}<text class="g-unit">kcal</text></view>
+    </view>
+  </view>
+
+  <view class="wide card-tap" bindtap="goBowel">
+    <view class="row gap12">
+      <view class="ic">🚽</view>
+      <view>
+        <view class="lbl">排便</view>
+        <view class="wide-val">{{bowel}} 次</view>
+      </view>
+    </view>
+    <view class="muted small">›</view>
+  </view>
+
+  <view class="wide card-tap" bindtap="goWeight">
+    <view class="row gap12">
+      <view class="ic">⚖️</view>
+      <view>
+        <view class="lbl">体重</view>
+        <view class="wide-val">{{weight}} kg</view>
+      </view>
+    </view>
+    <view class="muted small">›</view>
+  </view>
+
+  <view class="fab" bindtap="showQuick">＋</view>
+
+  <view wx:if="{{showQuickPanel}}" class="mask" bindtap="hideQuick"></view>
+  <view wx:if="{{showQuickPanel}}" class="sheet">
+    <view class="sheet-handle"></view>
+    <view class="sheet-title">快速记录</view>
+    <view class="sheet-option" catchtap="goMeals"><view class="ic">🍚</view><text style="margin-left: 20rpx">记录饮食</text></view>
+    <view class="sheet-option" catchtap="addWater"><view class="ic">💧</view><text style="margin-left: 20rpx">喝一杯水</text></view>
+    <view class="sheet-option" catchtap="quickBowel"><view class="ic">🚽</view><text style="margin-left: 20rpx">记录排便</text></view>
+    <view class="sheet-option" catchtap="goWeight"><view class="ic">⚖️</view><text style="margin-left: 20rpx">称体重</text></view>
+  </view>
+
+  <view wx:if="{{sheet}}" class="mask" bindtap="closeSheet"></view>
+  <view wx:if="{{sheet === 'sleep'}}" class="sheet">
+    <view class="sheet-handle"></view>
+    <view class="sheet-title">昨晚的睡眠</view>
+    <view class="score-wrap">
+      <view class="score-num">{{sleepScore}}</view>
+      <view class="score-label">分 · {{sleepLabel}}</view>
+    </view>
+    <view class="sheet-sec">得分构成</view>
+    <view class="kv"><text>时长</text><text class="bold">{{sleep.hours}} 小时 · {{sleepParts.dur}}/50</text></view>
+    <view class="kv"><text>就寝</text><text class="bold">{{sleepParts.bedText}} → {{sleep.bed}} · {{sleepParts.bed}}/30</text></view>
+    <view class="kv"><text>中断</text><text class="bold">清醒 {{sleepParts.awakeMin}} 分钟 · {{sleepParts.inter}}/20</text></view>
+    <view class="sheet-sec">睡眠阶段（原始数据）</view>
+    <view class="kv"><text>深睡</text><text class="bold">{{sleepDeep}} 小时</text></view>
+    <view class="kv"><text>核心睡眠</text><text class="bold">{{sleepCore}} 小时</text></view>
+    <view class="kv"><text>快速眼动 REM</text><text class="bold">{{sleepRem}} 小时</text></view>
+    <view class="kv"><text>清醒</text><text class="bold">{{sleepAwake}} 小时</text></view>
+    <view class="kv"><text>入睡 / 起床</text><text class="bold">{{sleep.bed}} – {{sleep.wake}}</text></view>
+    <view class="kv"><text>数据来源</text><text class="bold">{{sleep.source === 'hae' ? 'Apple Watch 自动同步' : '手动记录'}}</text></view>
+    <view class="muted small mt16 sheet-note">评分按苹果公开的权重重建：时长 50 + 就寝 30 + 中断 20。就寝分跟你的平均就寝时间比（{{sleepAvgText}}）；苹果原生的分数是私有算法，第三方读不到，这里尽量贴近。</view>
+    <view class="btn mt24" bindtap="closeSheet">知道了</view>
+  </view>
+
+  <view wx:if="{{sheet === 'workout'}}" class="sheet">
+    <view class="sheet-handle"></view>
+    <view class="sheet-title">今天的运动</view>
+    <view wx:for="{{workouts}}" wx:key="_id" class="kv">
+      <text>{{item.workoutType}} · {{item.time}}</text>
+      <text class="bold">{{item.minutes}} 分钟 / {{item.kcal}} kcal</text>
+    </view>
+    <view class="muted small mt16">{{workoutKcal}} kcal 来自 {{workouts.length}} 次运动</view>
+    <view class="btn mt24" bindtap="closeSheet">知道了</view>
+  </view>
+
+  <view wx:if="{{sheet === 'burn'}}" class="sheet">
+    <view class="sheet-handle"></view>
+    <view class="sheet-title">今日消耗</view>
+    <view class="kv"><text>静息消耗</text><text class="bold">{{restingKcal}} kcal</text></view>
+    <view class="kv"><text>{{burnMode === 'estimate' ? '活动消耗（估算）' : '活动消耗'}}</text><text class="bold">{{activeKcal}} kcal</text></view>
+    <view class="kv"><text>合计</text><text class="bold">{{burnTotal}} kcal</text></view>
+    <view class="kv"><text>全天预计</text><text class="bold">{{burnFull}} kcal</text></view>
+    <view class="kv"><text>今日步数</text><text class="bold">{{stepsToday}} 步</text></view>
+    <view wx:if="{{workouts.length}}" class="sheet-sec">运动明细</view>
+    <view wx:for="{{workouts}}" wx:key="_id" class="kv">
+      <text>{{item.workoutType}} · {{item.minutes}} 分钟</text>
+      <text class="bold">{{item.kcal}} kcal<text wx:if="{{item.distanceKm}}"> · {{item.distanceKm}} km</text></text>
+    </view>
+    <view class="muted small mt16 sheet-note">{{burnNote}}</view>
+    <view class="muted small mt8 sheet-note">「静息」是全天额度，「活动」是今天到目前为止的累计，合计 = 两者相加。圆环的区间按「全天预计 {{burnFull}} kcal」推算，白天不会变。</view>
+    <view class="btn mt24" bindtap="closeSheet">知道了</view>
+  </view>
+</view>
+
+<!-- 每日小结：7 点后首次打开弹一次 -->
+<view wx:if="{{reportShow && report}}" class="mask" bindtap="closeReport">
+  <view class="sheet rpt-sheet" catchtap="noop">
+    <view class="rpt-top">
+      <view>
+        <view class="rpt-date">昨天的数据</view>
+        <view class="rpt-headline">{{report.headline}}</view>
+      </view>
+      <view class="rpt-v {{report.vClass}}">{{report.verdict}}</view>
+    </view>
+    <view class="rpt-score">{{report.score}} 分</view>
+
+    <view wx:if="{{report.wins.length}}" class="rpt-sec">
+      <view class="rpt-t">做得好的</view>
+      <view class="rpt-li" wx:for="{{report.wins}}" wx:key="*this">{{item}}</view>
+    </view>
+    <view wx:if="{{report.issues.length}}" class="rpt-sec">
+      <view class="rpt-t">要注意的</view>
+      <view class="rpt-li rpt-li-warn" wx:for="{{report.issues}}" wx:key="*this">{{item}}</view>
+    </view>
+    <view wx:if="{{report.actions.length}}" class="rpt-sec">
+      <view class="rpt-t">今天做什么</view>
+      <view class="rpt-act" wx:for="{{report.actions}}" wx:key="*this">{{index + 1}}. {{item}}</view>
+    </view>
+
+    <view class="btn mt24" bindtap="goReport">看完整小结</view>
+    <view class="rpt-later" bindtap="closeReport">稍后再说</view>
+  </view>
+</view>

@@ -1,0 +1,152 @@
+<view class="container fe">
+  <view class="ai-box {{ai.loading ? 'ai-box-busy' : ''}}" bindtap="onPhoto">
+    <view class="ai-ic">📷</view>
+    <view class="flex1">
+      <view class="ai-t">{{ai.loading ? '正在识别照片…' : '拍照识读营养成分表'}}</view>
+      <view class="ai-s">自动填写热量、蛋白质、脂肪、碳水，并分析是否优质</view>
+    </view>
+    <view class="ai-go">{{ai.loading ? '识别中' : '拍一张'}} ›</view>
+  </view>
+
+  <view wx:if="{{ai.error}}" class="card ai-errbox">
+    <view class="ai-err-t">📷 {{ai.error}}</view>
+    <view wx:if="{{ai.hint}}" class="ai-err-h">{{ai.hint}}</view>
+    <view class="ai-err-btn" catchtap="onPhoto">重新拍一张</view>
+  </view>
+
+  <view wx:if="{{ai.quality}}" class="card ai-q">
+    <view class="ai-q-head">
+      <view class="ai-badge ai-badge-{{ai.vClass}}">{{ai.quality.verdict}}</view>
+      <view wx:if="{{ai.quality.grade}}" class="ai-grade g-{{ai.quality.grade}}">{{ai.quality.grade}}</view>
+      <view class="flex1 ai-q-score-wrap">
+        <text class="ai-q-score">{{ai.quality.score}}</text>
+        <text class="ai-q-score-u">/ 100</text>
+      </view>
+      <view class="ai-q-close" catchtap="closeQuality">×</view>
+    </view>
+    <block wx:if="{{ai.detail}}">
+      <view class="ai-q-h">食物质量分析</view>
+      <view class="ai-q-sum">{{ai.detail.summary}}</view>
+      <view class="ai-q-rows">
+        <view class="ai-q-row" wx:for="{{ai.detail.rows}}" wx:key="label">
+          <text class="ai-q-k">{{item.label}}</text>
+          <text class="ai-q-v">{{item.value}}<text wx:if="{{item.level}}" class="ai-q-lv"> · {{item.level}}</text></text>
+          <text class="ai-q-p {{item.tone}}">{{item.pts}}</text>
+        </view>
+      </view>
+      <view class="ai-q-total">{{ai.detail.total}}</view>
+      <view wx:if="{{ai.foodType || ai.detail.nova}}" class="ai-q-note">食物类型：{{ai.foodType || '未分类'}} · {{ai.detail.novaLine}}</view>
+      <view wx:if="{{ai.detail.proteinLine}}" class="ai-q-note">{{ai.detail.proteinLine}}</view>
+      <view wx:if="{{ai.detail.additiveLine}}" class="ai-q-note">{{ai.detail.additiveLine}}</view>
+
+      <view class="ai-q-h ai-q-h2">为什么这样算</view>
+      <view class="ai-q-why">{{ai.detail.why}}</view>
+
+      <view class="ai-q-h ai-q-h2">食用建议</view>
+      <view class="ai-q-adv" wx:for="{{ai.detail.advice}}" wx:key="label">
+        <text class="ai-q-adv-l">{{item.label}}</text>
+        <text class="ai-q-adv-t">{{item.text}}</text>
+      </view>
+
+      <view wx:if="{{ai.servingNote}}" class="ai-q-serving">原始标注：{{ai.servingNote}}</view>
+    </block>
+
+    <block wx:else>
+      <view class="ai-q-rows">
+        <view wx:if="{{ai.foodType}}" class="ai-q-row"><text class="ai-q-k">食物类型</text><text class="ai-q-v">{{ai.foodType}}</text></view>
+        <view class="ai-q-row"><text class="ai-q-k">蛋白质质量</text><text class="ai-q-v">{{ai.quality.proteinQuality}}</text></view>
+        <view wx:if="{{ai.quality.nova}}" class="ai-q-row"><text class="ai-q-k">加工度</text><text class="ai-q-v">NOVA {{ai.quality.nova}}</text></view>
+        <view class="ai-q-row"><text class="ai-q-k">添加剂</text><text class="ai-q-v">{{ai.quality.additiveLevel}}</text></view>
+        <view class="ai-q-row"><text class="ai-q-k">糖 / 油 / 盐</text><text class="ai-q-v">{{ai.quality.sugarLevel}} · {{ai.quality.fatLevel}} · {{ai.quality.sodiumLevel}}</text></view>
+      </view>
+      <view wx:if="{{ai.quality.grade}}" class="ai-q-note">Nutri-Score {{ai.quality.grade}} 级（法国公共卫生署评分，A 最好 E 最差）· NOVA 加工度 {{ai.quality.nova}}</view>
+      <view wx:if="{{ai.quality.proteinReason}}" class="ai-q-note">{{ai.quality.proteinReason}}</view>
+      <view wx:if="{{ai.quality.additives.length}}" class="ai-adds">
+        <text wx:for="{{ai.quality.additives}}" wx:key="name" class="ai-tag">{{item.name}}</text>
+      </view>
+      <view class="ai-q-sum">{{ai.quality.summary}}</view>
+      <view wx:if="{{ai.servingNote}}" class="ai-q-serving">原始标注：{{ai.servingNote}}</view>
+    </block>
+  </view>
+
+  <view class="list">
+    <view class="field">
+      <text class="field-label">名称 *</text>
+      <input class="field-input" placeholder="如：燕麦片" value="{{form.name}}" data-key="name" bindinput="onInput" />
+    </view>
+    <view class="field">
+      <text class="field-label">品牌</text>
+      <input class="field-input" placeholder="选填" value="{{form.brand}}" data-key="brand" bindinput="onInput" />
+    </view>
+    <view class="field">
+      <text class="field-label">分类</text>
+      <picker mode="selector" range="{{cats}}" value="{{catIndex}}" bindchange="onCat">
+        <view class="picker-value">{{form.category}} ›</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="lbl mt24">营养成分（每 100g）</view>
+  <view class="list">
+    <view class="field">
+      <text class="field-label">能量</text>
+      <input class="field-input" type="digit" placeholder="0" value="{{form.kcal}}" data-key="kcal" bindinput="onInput" />
+      <text class="field-unit">kcal</text>
+    </view>
+    <view class="field">
+      <text class="field-label">蛋白质</text>
+      <input class="field-input" type="digit" placeholder="0" value="{{form.protein}}" data-key="protein" bindinput="onInput" />
+      <text class="field-unit">g</text>
+    </view>
+    <view class="field">
+      <text class="field-label">脂肪</text>
+      <input class="field-input" type="digit" placeholder="0" value="{{form.fat}}" data-key="fat" bindinput="onInput" />
+      <text class="field-unit">g</text>
+    </view>
+    <view class="field">
+      <text class="field-label">碳水</text>
+      <input class="field-input" type="digit" placeholder="0" value="{{form.carb}}" data-key="carb" bindinput="onInput" />
+      <text class="field-unit">g</text>
+    </view>
+    <view class="field">
+      <text class="field-label">钠</text>
+      <input class="field-input" type="digit" placeholder="选填" value="{{form.sodium}}" data-key="sodium" bindinput="onInput" />
+      <text class="field-unit">mg</text>
+    </view>
+    <view class="field">
+      <text class="field-label">膳食纤维</text>
+      <input class="field-input" type="digit" placeholder="选填" value="{{form.fiber}}" data-key="fiber" bindinput="onInput" />
+      <text class="field-unit">g</text>
+    </view>
+    <view class="field">
+      <text class="field-label">糖</text>
+      <input class="field-input" type="digit" placeholder="选填" value="{{form.sugar}}" data-key="sugar" bindinput="onInput" />
+      <text class="field-unit">g</text>
+    </view>
+  </view>
+
+  <view class="lbl mt24">常用份量</view>
+  <view class="list">
+    <view wx:for="{{form.portions}}" wx:key="key" class="field">
+      <input class="portion-label" value="{{item.label}}" data-idx="{{index}}" data-field="label" bindinput="onPortion" />
+      <input class="portion-grams" type="digit" value="{{item.grams}}" data-idx="{{index}}" data-field="grams" bindinput="onPortion" />
+      <text class="field-unit">g</text>
+      <text class="portion-del" data-idx="{{index}}" catchtap="removePortion">删除</text>
+    </view>
+  </view>
+  <view class="add-portion" bindtap="addPortion">＋ 添加一个份量</view>
+
+  <view class="tip">营养成分表通常以 kJ 为单位：1 kcal ≈ 4.184 kJ。</view>
+
+  <view wx:if="{{hasFamily}}" class="fe-layer">
+    <view class="fe-lay {{layer === 'mine' ? 'on' : ''}}" data-v="mine" bindtap="setLayer">存到我的食物库</view>
+    <view class="fe-lay {{layer === 'family' ? 'on' : ''}}" data-v="family" bindtap="setLayer">存到家庭共享</view>
+  </view>
+  <view wx:if="{{hasFamily}}" class="fe-layer-tip">
+    {{layer === 'family' ? '存到家庭共享：家人添加饮食时都能搜到这条。' : '存到我的食物库：只有你自己能搜到这条。'}}
+  </view>
+  <view wx:if="{{!hasFamily}}" class="fe-layer-tip">想让爱人也能用这条？先去「我的 → 家庭共享」创建或加入家庭，再回来保存。</view>
+
+  <view class="btn {{saving ? 'btn-disabled' : ''}}" bindtap="save">保存</view>
+  <view style="height: 40rpx"></view>
+</view>

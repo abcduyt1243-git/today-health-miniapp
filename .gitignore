@@ -1,0 +1,8 @@
+node_modules/
+.env*
+*.pem
+*.key
+project.private.config.json
+*.p12
+*.pfx
+context_archive/

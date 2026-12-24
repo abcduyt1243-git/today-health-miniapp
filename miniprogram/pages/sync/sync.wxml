@@ -1,0 +1,49 @@
+<view class="container sync">
+  <view class="card">
+    <view class="row between">
+      <view>
+        <view class="sy-title">自动同步</view>
+        <view class="sub mt8">{{lastSync ? '最近同步 ' + lastSync : '还没有收到数据'}}</view>
+      </view>
+      <view class="sy-refresh" bindtap="refresh">刷新</view>
+    </view>
+    <view wx:if="{{lastCount}}" class="sy-badge mt12">上次同步了 {{lastCount}} 条</view>
+  </view>
+
+  <view class="lbl mt24">你的接口地址</view>
+  <view class="field sy-field" bindtap="copyUrl">
+    <text class="sy-value">{{url}}</text>
+    <text class="sy-op">复制</text>
+  </view>
+
+  <view class="lbl mt24">你的密钥</view>
+  <view class="field sy-field" bindtap="copyToken">
+    <text class="sy-value mono">{{showToken ? token : '••••••••••••••••••••••••••••••••'}}</text>
+    <text class="sy-op" catchtap="toggleToken">{{showToken ? '隐藏' : '显示'}}</text>
+  </view>
+  <view class="row between mt12">
+    <text class="tip">只用于上传数据，泄露了随时可以重置</text>
+    <text class="sy-reset" bindtap="resetToken">重新生成</text>
+  </view>
+
+  <view class="lbl mt32">怎么配</view>
+  <view class="steps">
+    <view wx:for="{{steps}}" wx:key="n" class="step">
+      <view class="step-n">{{item.n}}</view>
+      <view class="flex1">
+        <view class="step-t">{{item.t}}</view>
+        <view class="step-d">{{item.d}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card mt24">
+    <view class="sy-note-title">数据会去哪</view>
+    <view class="sy-note">
+      睡眠和运动数据只写进你自己的账号（按微信账号隔离），不会进别人的数据里。
+      每个家人用自己的密钥，互不影响。
+    </view>
+  </view>
+
+  <view style="height: 40rpx"></view>
+</view>

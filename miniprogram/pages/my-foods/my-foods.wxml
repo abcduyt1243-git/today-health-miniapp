@@ -1,0 +1,132 @@
+<view class="container my-foods">
+  <view class="mf-head">
+    <view class="flex1">
+      <view class="mf-count">{{tab === 'family' ? familyCount : mineCount}}<text class="mf-unit"> 种食物</text></view>
+      <view class="mf-sub">{{tab === 'family' ? '家庭共享库 · 家人之间互相可见、都能用' : '你自己添加的 · 只有你能看到'}}</view>
+    </view>
+    <view class="mf-batch" bindtap="goBatch">批量</view>
+    <view class="mf-new" bindtap="newFood">＋ 新建</view>
+  </view>
+
+  <view class="mf-seg">
+    <view class="mf-seg-i {{tab === 'mine' ? 'on' : ''}}" data-v="mine" bindtap="setTab">
+      我的<text class="mf-seg-n">{{mineCount}}</text>
+    </view>
+    <view class="mf-seg-i {{tab === 'family' ? 'on' : ''}}" data-v="family" bindtap="setTab">
+      家庭共享<text class="mf-seg-n">{{familyCount}}</text>
+    </view>
+  </view>
+
+  <view class="mf-search">
+    <input
+      class="mf-input"
+      placeholder="搜索名称 / 品牌"
+      placeholder-class="mf-ph"
+      value="{{q}}"
+      bindinput="onSearch"
+      confirm-type="search"
+    />
+    <view wx:if="{{q}}" class="mf-clear" catchtap="clearSearch">✕</view>
+  </view>
+
+  <view wx:if="{{tab === 'family' && !hasFamily}}" class="mf-banner">
+    <view class="mf-banner-t">还没有加入家庭</view>
+    <view class="mf-banner-s">和爱人共用一份食物库：一个人拍好营养成分表，另一个人直接能用。</view>
+    <view class="mf-banner-btn" bindtap="goFamily">去创建 / 加入家庭</view>
+  </view>
+
+  <view wx:if="{{ready && list.length}}" class="list">
+    <view wx:for="{{list}}" wx:key="_id" class="item" data-id="{{item._id}}" bindtap="tapFood">
+      <view class="flex1">
+        <view class="item-name">
+          {{item.name}}
+          <text wx:if="{{item.brand}}" class="tag tag-gray">{{item.brand}}</text>
+          <text wx:if="{{item.qGrade}}" class="tag grade g-{{item.qGrade}}">{{item.qGrade}}</text>
+          <text wx:if="{{item.qLabel}}" class="tag q-{{item.qClass}}">{{item.qLabel}}</text>
+        </view>
+        <view class="item-sub">{{item.category || '其他'}} · 每 100g · 蛋白 {{item.protein}}g</view>
+      </view>
+      <view class="item-right">{{item.kcal}}<text class="val-small"> kcal</text></view>
+    </view>
+  </view>
+
+  <view wx:elif="{{ready && tab === 'family' && hasFamily}}" class="empty">
+    家庭食物库还是空的。谁先拍一张营养成分表、导入时选「存到家庭共享」，这里就会出现。
+  </view>
+  <view wx:elif="{{ready && tab === 'mine'}}" class="empty">
+    {{q ? '没有匹配的食物，换个关键词试试' : '还没有自己添加的食物。点右上角「新建」或「批量」导入营养成分表；系统自带的 300 多种食物在「添加食物」里已经能搜到'}}
+  </view>
+
+  <view wx:if="{{ready && tab === 'mine' && hasFamily && mineCount}}" class="mf-moveall" bindtap="moveAll">
+    把这 {{mineCount}} 种全部移到家庭共享 ›
+  </view>
+
+  <view wx:if="{{ready && list.length}}" class="mf-foot muted small center">点条目看营养成分和分析</view>
+
+  <!-- 详情 -->
+  <view wx:if="{{detail}}" class="mask" bindtap="closeDetail"></view>
+  <view wx:if="{{detail}}" class="mf-sheet">
+    <view class="mf-sheet-h">
+      <view class="flex1">
+        <view class="mf-sheet-name">{{detail.name}}</view>
+        <view class="mf-sheet-sub">
+          <text class="tag tag-gray">{{detail.isFamily ? '家庭共享' : '我的食物库'}}</text>
+          <text wx:if="{{detail.brand}}" class="tag tag-gray">{{detail.brand}}</text>
+          <text wx:if="{{detail.foodType}}" class="tag tag-gray">{{detail.foodType}}</text>
+        </view>
+      </view>
+      <view class="mf-x" bindtap="closeDetail">✕</view>
+    </view>
+
+    <scroll-view scroll-y class="mf-sheet-body">
+      <view class="mf-nut">
+        <view class="mf-nut-i"><view class="mf-nut-v">{{detail.kcal}}</view><view class="mf-nut-l">热量 kcal</view></view>
+        <view class="mf-nut-i"><view class="mf-nut-v">{{detail.protein}}</view><view class="mf-nut-l">蛋白 g</view></view>
+        <view class="mf-nut-i"><view class="mf-nut-v">{{detail.fat}}</view><view class="mf-nut-l">脂肪 g</view></view>
+        <view class="mf-nut-i"><view class="mf-nut-v">{{detail.carb}}</view><view class="mf-nut-l">碳水 g</view></view>
+      </view>
+      <view class="mf-line" wx:if="{{detail.sugar || detail.sodium || detail.fiber}}">
+        每 100g：
+        <text wx:if="{{detail.sugar}}">糖 {{detail.sugar}}g · </text>
+        <text wx:if="{{detail.sodium}}">钠 {{detail.sodium}}mg · </text>
+        <text wx:if="{{detail.fiber}}">纤维 {{detail.fiber}}g</text>
+      </view>
+      <view class="mf-line" wx:if="{{detail.servingNote}}">建议份量：{{detail.servingNote}}</view>
+      <view class="mf-line" wx:if="{{detail.portions && detail.portions.length}}">
+        常用份量：
+        <text wx:for="{{detail.portions}}" wx:key="label">{{item.label}} {{item.grams}}g{{index === detail.portions.length - 1 ? '' : '、'}}</text>
+      </view>
+
+      <block wx:if="{{detailAI}}">
+        <view class="mf-ai-h">
+          食物质量分析
+          <text class="tag grade g-{{detailAI.grade}}">{{detailAI.grade}}</text>
+          <text class="tag tag-gray">{{detailAI.novaLine}}</text>
+          <text class="tag q-{{detailAI.qclass}}">{{detailAI.verdict}} {{detailAI.score}}</text>
+        </view>
+        <view class="mf-ai-sum">{{detailAI.summary}}</view>
+        <view class="mf-ai-row" wx:for="{{detailAI.rows}}" wx:key="label">
+          <text class="mf-ai-row-l">{{item.label}}</text>
+          <text class="mf-ai-row-v">{{item.value}}<text wx:if="{{item.level}}" class="mf-ai-rl"> · {{item.level}}</text></text>
+          <text class="mf-ai-row-p {{item.tone}}">{{item.pts}}</text>
+        </view>
+        <view class="mf-ai-total">{{detailAI.total}}</view>
+        <view wx:if="{{detailAI.proteinLine}}" class="mf-ai-note">{{detailAI.proteinLine}}</view>
+        <view wx:if="{{detailAI.additiveLine}}" class="mf-ai-note">{{detailAI.additiveLine}}</view>
+        <view class="mf-ai-h2">食用建议</view>
+        <view class="mf-ai-adv" wx:for="{{detailAI.advice}}" wx:key="label">
+          <text class="mf-ai-adv-k">{{item.label}}</text>
+          <text class="mf-ai-adv-v">{{item.text}}</text>
+        </view>
+        <view class="mf-ai-note">以上是上次识图时保存下来的结论，点开不会重新消耗 AI。</view>
+      </block>
+      <view wx:else class="mf-ai-note">这条食物没有 AI 分析记录（手动添加或系统自带）。</view>
+    </scroll-view>
+
+    <view class="mf-sheet-btns">
+      <view class="btn btn-ghost" bindtap="editFood">编辑</view>
+      <view class="btn btn-ghost" bindtap="moveFood">{{detail.isFamily ? '移回我的库' : '移到家庭共享'}}</view>
+      <view class="btn btn-danger" bindtap="confirmRemove">删除</view>
+    </view>
+  </view>
+</view>

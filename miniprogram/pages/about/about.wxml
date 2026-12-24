@@ -1,0 +1,54 @@
+<view class="container about">
+  <view class="about-hero">
+    <view class="about-logo">🥗</view>
+    <view class="about-name">今天身体怎么样</view>
+    <view class="about-ver">v{{version}} · 原生微信小程序 + 云开发</view>
+  </view>
+
+  <view class="about-sec">更新日志</view>
+  <view class="card about-card">
+    <view wx:for="{{log}}" wx:key="v" class="log-i">
+      <view class="log-top">
+        <text class="log-v">v{{item.v}}</text>
+        <text class="log-t">{{item.title}}</text>
+        <text class="log-d">{{item.date}}</text>
+      </view>
+      <view wx:for="{{item.items}}" wx:for-item="li" wx:key="*this" class="log-li">· {{li}}</view>
+    </view>
+    <view wx:if="{{total > 3}}" class="log-more" bindtap="toggleLog">
+      {{expanded ? '收起' : '展开全部 ' + total + ' 个版本'}}
+    </view>
+  </view>
+
+  <view class="about-sec">应用信息</view>
+  <view class="card about-card">
+    <view wx:for="{{rows}}" wx:key="k" class="kv">
+      <text>{{item.k}}</text>
+      <text>{{item.v}}</text>
+    </view>
+  </view>
+
+  <view class="about-sec">数据说明</view>
+  <view class="card about-card">
+    <view class="about-p">你记录的饮食、饮水、排便、体重等数据保存在微信云开发数据库中，只有你的微信账号能读写（加入家庭后，家庭成员可以只读地看到当日概览和家庭食物库），不会上传给第三方。</view>
+    <view class="about-p">食物热量与营养素为每 100g 的参考值，按你输入的份量估算，与实际情况存在误差，仅用于趋势参考。</view>
+    <view class="about-p">系统自带 500 多种常见食物（含麦当劳官方营养数据），在「添加食物」里可以直接搜到；你自己新建或拍照保存的食物在「我的食物库」里。</view>
+  </view>
+
+  <view class="about-sec">隐私说明</view>
+  <view class="card about-card">
+    <view class="about-p">本应用会记录饮食、饮水、排便、体重等个人信息，其中健康相关数据属于敏感个人信息。这些数据仅用于本应用的展示与统计，不会对外分享，也不会用于广告或模型训练。</view>
+    <view class="about-p">拍照识别会把照片临时上传到微信云存储，识别完成后立即删除；识别出的营养数据保存在你的食物库里。</view>
+    <view class="about-p">你可以随时自行删除单条记录、删除食物，或使用下方「清空我的数据」删除全部记录。</view>
+  </view>
+
+  <view class="about-sec">免责声明</view>
+  <view class="card about-card">
+    <view class="about-p">本应用仅用于自我记录与生活方式管理，不提供任何医疗建议、诊断或治疗方案。如有健康问题，请咨询专业医生或营养师。</view>
+  </view>
+
+  <view class="about-actions">
+    <button class="btn btn-danger" bindtap="clearData">清空我的数据</button>
+    <view class="about-foot muted small center">健康数据只做记录，不做医疗建议</view>
+  </view>
+</view>

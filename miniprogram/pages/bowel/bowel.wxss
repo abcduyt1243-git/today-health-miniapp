@@ -1,0 +1,148 @@
+.bowel {
+  padding: 0 32rpx 60rpx;
+}
+
+.b-head {
+  padding-top: 24rpx;
+}
+.b-date {
+  font-size: 36rpx;
+  font-weight: 700;
+  letter-spacing: -0.5rpx;
+}
+.b-sub {
+  font-size: 22rpx;
+  color: var(--muted);
+  margin-top: 8rpx;
+}
+
+.big-unit {
+  font-size: 26rpx;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 8rpx;
+}
+
+.hint {
+  text-align: right;
+}
+.hint-title {
+  font-size: 22rpx;
+  font-weight: 600;
+  color: var(--primary);
+}
+.hint-text {
+  font-size: 20rpx;
+  color: var(--muted);
+  margin-top: 6rpx;
+}
+
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tag.hard {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+.tag.good {
+  background: var(--soft);
+  color: var(--primary);
+}
+.tag.loose {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.tag.none {
+  background: var(--track);
+  color: var(--muted);
+}
+
+.del {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 34rpx;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bs-scroll {
+  height: 520rpx;
+  padding: 0 32rpx;
+}
+.bs-row {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  border-radius: 24rpx;
+  border: 1rpx solid var(--border);
+  background: var(--card);
+  margin-bottom: 12rpx;
+}
+.bs-row.on {
+  border-color: var(--primary);
+  background: var(--soft);
+}
+.bs-no {
+  width: 52rpx;
+  height: 52rpx;
+  border-radius: 16rpx;
+  background: var(--track);
+  color: var(--muted);
+  font-size: 24rpx;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+.bs-row.on .bs-no {
+  background: var(--primary);
+  color: #fff;
+}
+.bs-name {
+  font-size: 26rpx;
+  font-weight: 600;
+}
+.bs-desc {
+  font-size: 20rpx;
+  color: var(--muted);
+  margin-top: 4rpx;
+}
+.check {
+  width: 40rpx;
+  text-align: right;
+  color: var(--primary);
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.note-card {
+  margin: 16rpx 32rpx 0;
+}
+.note-input {
+  width: 100%;
+  min-height: 88rpx;
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.sheet-actions {
+  display: flex;
+  gap: 20rpx;
+  padding: 0 32rpx;
+  margin-top: 24rpx;
+}
+.sheet-btn {
+  flex: 1;
+  margin: 0;
+  height: 88rpx;
+}

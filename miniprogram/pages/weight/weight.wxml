@@ -1,0 +1,78 @@
+<view class="container weight">
+  <view class="w-head">
+    <view class="flex1">
+      <view class="w-date">{{dateText}}</view>
+      <view class="w-sub">记录体重，观察长期趋势</view>
+    </view>
+  </view>
+
+  <view class="card mt24">
+    <view class="between">
+      <view>
+        <view class="lbl">当前体重</view>
+        <view class="big-num mt8">{{currentKg}}<text class="big-unit">kg</text></view>
+      </view>
+      <view class="target">
+        <view class="lbl">目标体重</view>
+        <view class="target-val">{{targetKg}}<text class="big-unit">kg</text></view>
+      </view>
+    </view>
+    <view class="diff {{diffType}}">{{diffText}}</view>
+  </view>
+
+  <view class="btn" bindtap="openSheet">＋ 记录体重</view>
+
+  <view wx:if="{{hasChart}}" class="card">
+    <view class="between">
+      <text class="bold">最近 {{bars.length}} 次体重</text>
+      <text class="lbl">最高 {{chartMaxText}} · 最低 {{chartMinText}}</text>
+    </view>
+    <view class="chart">
+      <view wx:for="{{bars}}" wx:key="key" class="bar-col">
+        <view class="bar-fill {{item.on ? 'on' : ''}}" style="height: {{item.h}}%"></view>
+      </view>
+    </view>
+    <view class="x-labels">
+      <view wx:for="{{bars}}" wx:key="key" class="x-lbl">{{item.showLabel ? item.label : ''}}</view>
+    </view>
+  </view>
+
+  <view class="sec-head mt24">
+    <text class="bold">历史记录</text>
+    <text class="muted small">{{history.length}} 条</text>
+  </view>
+
+  <view wx:if="{{history.length}}" class="list">
+    <view wx:for="{{history}}" wx:key="_id" class="item">
+      <view class="ic">⚖️</view>
+      <view class="flex1" style="margin-left: 20rpx">
+        <view class="item-name">{{item.dateText}}</view>
+        <view class="item-sub">{{item.time}}</view>
+      </view>
+      <view class="item-right">
+        <view>{{item.kg}}<text class="val-small"> kg</text></view>
+        <view class="delta {{item.deltaType}}">{{item.deltaText}}</view>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="empty">还没有体重记录，点「记录体重」添加第一次</view>
+
+  <view wx:if="{{showSheet}}" class="mask" bindtap="closeSheet"></view>
+  <view wx:if="{{showSheet}}" class="sheet">
+    <view class="sheet-handle"></view>
+    <view class="sheet-title">记录体重</view>
+    <view class="card sheet-card">
+      <view class="field">
+        <text class="field-label">体重</text>
+        <input class="field-input" type="digit" placeholder="例如 60.5" value="{{draftKg}}" bindinput="onKgInput" focus="{{showSheet}}" />
+        <text class="field-unit">kg</text>
+      </view>
+    </view>
+    <view class="muted small sheet-tip">保存后会同时更新「当前体重」，用于计算每日热量目标</view>
+    <view class="sheet-actions">
+      <button class="btn btn-ghost sheet-btn" bindtap="closeSheet">取消</button>
+      <button class="btn sheet-btn" bindtap="save">保存</button>
+    </view>
+    <view class="safe-bottom"></view>
+  </view>
+</view>

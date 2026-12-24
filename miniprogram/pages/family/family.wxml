@@ -1,0 +1,80 @@
+<view class="container fam">
+  <view wx:if="{{loading}}" class="card fam-load">加载中…</view>
+
+  <block wx:elif="{{!family}}">
+    <view class="card">
+      <view class="fam-h">家庭共享</view>
+      <view class="fam-d">和家人一起用：互相看到今天吃了多少、喝了多少水、睡得好不好、动了多久，共用一份家庭食物库。</view>
+      <view class="fam-d fam-d2">对方的数据只能看，不能改。</view>
+      <view class="btn btn-primary fam-btn" bindtap="goCreate">创建一个家庭</view>
+    </view>
+
+    <view class="card">
+      <view class="fam-h">加入家人的家庭</view>
+      <view class="fam-d">让对方把家庭页的 6 位邀请码发给你，24 小时内有效。</view>
+      <view class="fam-join">
+        <input class="fam-input" value="{{codeInput}}" maxlength="6" placeholder="输入 6 位邀请码"
+               bindinput="onCodeInput" confirm-type="done" />
+        <view class="btn btn-primary fam-join-btn" bindtap="onJoin">{{joining ? '加入中…' : '加入'}}</view>
+      </view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="card fam-rpt" bindtap="goReport">
+      <view class="row between fam-rpt-top">
+        <view class="fam-h">家庭日报</view>
+        <view class="fam-rpt-date">{{familyReport ? familyReport.dateLabel : todayLabel}}</view>
+      </view>
+      <view wx:if="{{rptLoading}}" class="fam-rpt-h fam-rpt-load">正在给全家写今天的日报…</view>
+      <block wx:elif="{{familyReport}}">
+        <view class="fam-rpt-h">{{familyReport.headline}}</view>
+        <view class="fam-rpt-meta">
+          <text class="fam-verdict {{familyReport.vClass}}">{{familyReport.verdictText}}</text>
+          <text wx:if="{{familyReport.score !== ''}}" class="fam-rpt-score">{{familyReport.score}} 分</text>
+          <text class="fam-rpt-more">看完整 ›</text>
+        </view>
+      </block>
+      <view wx:else class="fam-rpt-h fam-rpt-load">点这里生成今天的家庭日报</view>
+    </view>
+
+    <view class="card">
+      <view class="row between">
+        <view class="fam-h">今天</view>
+        <view class="fam-count">{{members.length}} 人</view>
+      </view>
+      <view class="fam-mem" wx:for="{{members}}" wx:key="openid" data-i="{{index}}" bindtap="openMember">
+        <view class="fam-ava {{item.isMe ? 'fam-ava-me' : ''}}">{{item.initial}}</view>
+        <view class="fam-minfo">
+          <view class="fam-mname">{{item.name}}</view>
+          <view class="fam-mline">{{item.line}}</view>
+        </view>
+        <view class="fam-arrow">›</view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="fam-h">邀请家人</view>
+      <view class="fam-code">{{family.code}}</view>
+      <view class="fam-code-t">{{codeNote}}</view>
+      <view class="fam-btns">
+        <view class="btn btn-ghost fam-b" bindtap="copyCode">复制邀请码</view>
+        <view class="btn btn-ghost fam-b" bindtap="refreshCode">重新生成</view>
+      </view>
+    </view>
+
+    <view class="fam-leave" bindtap="onLeave">退出这个家庭</view>
+  </block>
+
+  <view wx:if="{{showMember}}" class="fam-mask" bindtap="closeMember">
+    <view class="fam-sheet" catchtap="noop">
+      <view class="fam-sheet-t">{{showMember.name}} · {{todayLabel}}</view>
+      <view class="fam-srow" wx:for="{{showMember.rows}}" wx:key="k">
+        <text class="fam-sk">{{item.k}}</text>
+        <text class="fam-sv">{{item.v}}</text>
+      </view>
+      <view class="fam-stip">家人的数据只能看，不能改</view>
+      <view class="btn btn-primary fam-sbtn" bindtap="closeMember">知道了</view>
+    </view>
+  </view>
+</view>

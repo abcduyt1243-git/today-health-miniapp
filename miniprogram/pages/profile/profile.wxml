@@ -1,0 +1,53 @@
+<view class="container profile">
+  <view class="p-head">
+    <view class="p-title">个人信息</view>
+    <view class="p-sub">填得越准，热量预算越贴近你</view>
+  </view>
+
+  <view class="pad">
+    <block wx:if="{{ready}}">
+      <view class="list">
+        <view class="field">
+          <text class="field-label">昵称</text>
+          <input class="field-input" type="text" value="{{form.name}}" maxlength="12" data-key="name" bindinput="onInput" placeholder="怎么称呼你" />
+        </view>
+        <view class="field">
+          <text class="field-label">性别</text>
+          <view class="seg seg-sex">
+            <view class="seg-item {{form.sex === 'female' ? 'on' : ''}}" data-v="female" bindtap="onSex">女</view>
+            <view class="seg-item {{form.sex === 'male' ? 'on' : ''}}" data-v="male" bindtap="onSex">男</view>
+          </view>
+        </view>
+        <view class="field">
+          <text class="field-label">出生年份</text>
+          <input class="field-input" type="number" value="{{form.birthYear}}" maxlength="4" data-key="birthYear" bindinput="onInput" />
+        </view>
+        <view class="field">
+          <text class="field-label">身高</text>
+          <input class="field-input" type="digit" value="{{form.height}}" data-key="height" bindinput="onInput" />
+          <text class="field-unit">cm</text>
+        </view>
+        <view class="field">
+          <text class="field-label">当前体重</text>
+          <input class="field-input" type="digit" value="{{form.weight}}" data-key="weight" bindinput="onInput" />
+          <text class="field-unit">kg</text>
+        </view>
+        <view class="field">
+          <text class="field-label">目标体重</text>
+          <input class="field-input" type="digit" value="{{form.targetWeight}}" data-key="targetWeight" bindinput="onInput" />
+          <text class="field-unit">kg</text>
+        </view>
+      </view>
+
+      <view class="card mt24">
+        <view class="kv"><text>BMI</text><text class="bold">{{preview.bmi}} · {{bmiText}}</text></view>
+        <view class="kv"><text>基础代谢</text><text class="bold">{{preview.bmr}} kcal</text></view>
+        <view class="kv"><text>每日热量区间</text><text class="bold">{{preview.lower}} – {{preview.upper}} kcal</text></view>
+      </view>
+
+      <view class="tip">这些信息只用于计算热量预算，保存在你自己的云数据库中。</view>
+
+      <view class="btn {{saving ? 'btn-disabled' : ''}}" bindtap="save">{{saving ? '保存中…' : '保存'}}</view>
+    </block>
+  </view>
+</view>

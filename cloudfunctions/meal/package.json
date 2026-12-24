@@ -1,0 +1,9 @@
+{
+  "name": "meal",
+  "version": "1.0.0",
+  "description": "拍照记一餐：饭前饭后对比估算",
+  "main": "index.js",
+  "dependencies": {
+    "wx-server-sdk": "~2.6.3"
+  }
+}

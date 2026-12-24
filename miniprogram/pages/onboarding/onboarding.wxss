@@ -1,0 +1,212 @@
+.ob {
+  padding: 0 32rpx;
+}
+
+.ob-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 80rpx;
+}
+.dots { display: flex; gap: 10rpx; align-items: center; }
+.dot {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: var(--track);
+}
+.dot.on { background: var(--primary); }
+.ob-skip, .ob-count {
+  font-size: 22rpx;
+  color: var(--muted);
+}
+.ob-skip {
+  padding: 8rpx 20rpx;
+  background: var(--track);
+  border-radius: 999rpx;
+}
+
+.ob-title {
+  font-size: 46rpx;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -1rpx;
+  margin-top: 24rpx;
+}
+.ob-sub {
+  font-size: 24rpx;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-top: 16rpx;
+}
+.ob-card { margin-top: 32rpx; }
+.ob-tip {
+  font-size: 22rpx;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 24rpx;
+}
+
+.ob-bmr {
+  margin-top: 24rpx;
+  text-align: center;
+  padding: 44rpx 28rpx;
+}
+.ob-bmr-num {
+  font-size: 80rpx;
+  font-weight: 700;
+  letter-spacing: -3rpx;
+  margin-top: 8rpx;
+}
+.ob-bmr-edit {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin-top: 8rpx;
+}
+.ob-bmr-field {
+  font-size: 80rpx;
+  font-weight: 700;
+  letter-spacing: -3rpx;
+  text-align: center;
+  width: 300rpx;
+  height: 100rpx;
+}
+
+.ob-act {
+  display: flex;
+  align-items: center;
+  background: var(--card);
+  border: 1rpx solid var(--border);
+  border-radius: 28rpx;
+  padding: 26rpx 28rpx;
+  margin-top: 20rpx;
+}
+.ob-act.on {
+  border-color: var(--primary);
+}
+.radio {
+  width: 34rpx;
+  height: 34rpx;
+  border-radius: 50%;
+  border: 3rpx solid var(--track);
+  flex-shrink: 0;
+}
+.radio.on {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.ob-result {
+  margin-top: 32rpx;
+  text-align: center;
+  padding: 40rpx 28rpx 32rpx;
+}
+.ob-range {
+  font-size: 92rpx;
+  font-weight: 700;
+  letter-spacing: -3rpx;
+  line-height: 1.1;
+}
+.ob-range-unit {
+  font-size: 30rpx;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.ob-range-sub {
+  font-size: 24rpx;
+  color: var(--muted);
+  margin-top: 10rpx;
+}
+.ob-band {
+  display: flex;
+  align-items: center;
+  margin-top: 20rpx;
+  height: 16rpx;
+}
+.ob-band-a, .ob-band-b {
+  flex: 1;
+  height: 14rpx;
+  border-radius: 8rpx;
+  background: var(--track);
+}
+.ob-band-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  background: var(--primary);
+  margin: 0 2rpx;
+}
+
+.ob-two {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 24rpx;
+}
+.ob-two .card {
+  flex: 1;
+  margin-top: 0;
+  text-align: center;
+  padding: 28rpx 12rpx;
+}
+.ob-stat-num {
+  font-size: 62rpx;
+  font-weight: 700;
+  letter-spacing: -2rpx;
+  line-height: 1.15;
+}
+.ob-stat-lbl {
+  font-size: 24rpx;
+  color: var(--muted);
+  margin-top: 8rpx;
+  letter-spacing: 1rpx;
+}
+
+.ob-nut-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--text);
+  text-align: center;
+  margin: 40rpx 0 16rpx;
+}
+.ob-nuts {
+  padding: 10rpx 20rpx;
+}
+.ob-nut {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 20rpx;
+  padding: 16rpx 0;
+}
+.ob-nut + .ob-nut {
+  border-top: 1rpx solid var(--border);
+}
+.ob-nut-l {
+  font-size: 26rpx;
+  color: var(--muted);
+  min-width: 120rpx;
+  text-align: right;
+}
+.ob-nut-v {
+  font-size: 28rpx;
+  font-weight: 600;
+  min-width: 180rpx;
+  text-align: left;
+}
+
+.ob-btns {
+  display: flex;
+  gap: 20rpx;
+  padding: 40rpx 0 60rpx;
+}
+.ob-btn-back {
+  width: 200rpx;
+  margin: 0;
+  flex-shrink: 0;
+}
+.ob-btn-next {
+  flex: 1;
+  margin: 0;
+}

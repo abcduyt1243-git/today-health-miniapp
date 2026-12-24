@@ -1,0 +1,171 @@
+<view class="ms">
+  <view class="ms-head">
+    <view class="ms-title">拍两张，算你吃了多少</view>
+    <view class="ms-sub">{{label}} · 吃之前拍一张、吃完再拍一张，尽量同一角度、餐盘别移动</view>
+  </view>
+
+  <!-- 两张照片 -->
+  <view class="shots">
+    <view class="shot" data-which="before" bindtap="takePhoto">
+      <block wx:if="{{beforeTemp}}">
+        <image class="shot-img" src="{{beforeTemp}}" mode="aspectFill" />
+        <view class="shot-badge">饭前</view>
+        <view class="shot-del" data-which="before" catchtap="removePhoto">×</view>
+      </block>
+      <block wx:else>
+        <view class="shot-plus">＋</view>
+        <view class="shot-t">饭前</view>
+        <view class="shot-h">点此拍照</view>
+      </block>
+    </view>
+    <view class="shot" data-which="after" bindtap="takePhoto">
+      <block wx:if="{{afterTemp}}">
+        <image class="shot-img" src="{{afterTemp}}" mode="aspectFill" />
+        <view class="shot-badge">饭后</view>
+        <view class="shot-del" data-which="after" catchtap="removePhoto">×</view>
+      </block>
+      <block wx:elif="{{afterAll}}">
+        <view class="shot-all">✓</view>
+        <view class="shot-t">全部吃完</view>
+        <view class="shot-h">不用拍照，点此可改</view>
+      </block>
+      <block wx:else>
+        <view class="shot-plus">＋</view>
+        <view class="shot-t">饭后</view>
+        <view class="shot-h">拍照 / 或选全部吃完</view>
+      </block>
+    </view>
+  </view>
+
+  <view class="tips">
+    小技巧：把筷子或手掌放在餐盘边当参照，估算会更准；光盘了就直接点「全部吃完」，不用拍第二张。
+  </view>
+
+  <button wx:if="{{stage === 'idle'}}" class="btn ms-run" bindtap="start" disabled="{{!beforeFileID || (!afterFileID && !afterAll)}}">
+    开始分析
+  </button>
+
+  <!-- 进度 -->
+  <view wx:if="{{stage === 'busy'}}" class="card ms-steps">
+    <view class="ms-busy-top">
+      <view class="ms-busy-t">{{busyText}}</view>
+      <view class="ms-elapsed">{{elapsed}}s</view>
+    </view>
+    <view class="ms-bar"><view class="ms-bar-in"></view></view>
+    <view wx:if="{{busyHint}}" class="ms-busy-h">{{busyHint}}</view>
+
+    <view wx:if="{{previewDone}}" class="ms-preview">
+      <view class="ms-preview-t">已看到 {{preview.length}} 道菜</view>
+      <view class="ms-preview-list">
+        <view wx:for="{{preview}}" wx:key="*this" class="ms-preview-i">{{item}}</view>
+      </view>
+    </view>
+
+    <view wx:for="{{steps}}" wx:key="label" class="ms-step">
+      <view class="ms-dot {{item.state}}">{{item.state === 'done' ? '✓' : ''}}</view>
+      <view class="ms-step-t {{item.state}}">{{item.label}}</view>
+      <view wx:if="{{item.state === 'now'}}" class="ms-dots"><view class="d1"></view><view class="d2"></view><view class="d3"></view></view>
+    </view>
+  </view>
+
+  <!-- 追问 -->
+  <view wx:if="{{stage === 'questions'}}" class="card ms-q">
+    <view class="ms-q-t">想跟你确认 {{questions.length}} 件事</view>
+    <view class="ms-q-sub">选一下，我会估得更准；不确定也可以跳过</view>
+    <view wx:for="{{questions}}" wx:key="id" class="ms-q-item">
+      <view class="ms-q-q">{{index + 1}}. {{item.q}}</view>
+      <view class="ms-q-opts">
+        <view
+          wx:for="{{item.options}}"
+          wx:for-item="opt"
+          wx:key="*this"
+          class="chip {{answers[item.id] && answers[item.id].answer === opt ? 'chip-on' : ''}}"
+          data-qid="{{item.id}}"
+          data-qi="{{index}}"
+          data-opt="{{opt}}"
+          bindtap="answer"
+          >{{opt}}</view
+        >
+      </view>
+      <input
+        class="ms-q-input"
+        placeholder="都不对？补充说明（可不填）"
+        data-qi="{{index}}"
+        bindinput="answerText"
+        confirm-type="done"
+      />
+    </view>
+    <view class="ms-q-btns">
+      <view class="btn btn-ghost" bindtap="skipQuestions">跳过，直接估</view>
+      <view class="btn" bindtap="doEstimate">确定，开始估算</view>
+    </view>
+  </view>
+
+  <!-- 结果 -->
+  <block wx:if="{{stage === 'result'}}">
+    <view class="card ms-sum">
+      <view class="ms-sum-top">
+        <view>
+          <view class="ms-sum-l">这餐大约</view>
+          <view class="ms-sum-n">{{total.kcal}}<text class="ms-sum-u">kcal</text></view>
+        </view>
+        <view class="ms-sum-tags">
+          <view class="ms-tag">蛋白 {{total.protein}}g</view>
+          <view class="ms-tag">脂肪 {{total.fat}}g</view>
+          <view class="ms-tag">碳水 {{total.carb}}g</view>
+        </view>
+      </view>
+      <view class="ms-sum-note">AI 估算，误差通常在 ±20%~30%，改成实际数值更准</view>
+    </view>
+
+    <view class="card ms-items">
+      <view class="ms-items-h">吃了这些（可修改）</view>
+      <view wx:for="{{items}}" wx:key="id" class="ms-item">
+        <view class="ms-item-main">
+          <input class="ms-item-name" value="{{item.name}}" data-idx="{{index}}" bindinput="onName" />
+          <view class="ms-item-sub">
+            {{item.matched ? '已匹配食物库' : '按常见做法估算'}} · 每100g {{item.per100.kcal}}kcal
+          </view>
+        </view>
+        <view class="ms-item-grams">
+          <input class="ms-g" type="number" value="{{item.grams}}" data-idx="{{index}}" bindinput="onGrams" />
+          <text class="ms-g-u">g</text>
+        </view>
+        <view class="ms-item-kcal">{{item.kcal}}</view>
+        <view class="ms-del" data-idx="{{index}}" bindtap="delItem">×</view>
+      </view>
+      <view class="ms-total-row">
+        <text>合计</text>
+        <text class="ms-total-n">{{total.kcal}} kcal</text>
+      </view>
+    </view>
+
+    <view class="card ms-reason">
+      <view class="ms-reason-h" bindtap="toggleReason">
+        <text>判断依据</text>
+        <text class="ms-reason-arrow">{{showReason ? '收起' : '展开'}}</text>
+      </view>
+      <view wx:if="{{showReason}}" class="ms-reason-body">
+        <view wx:if="{{reasoning}}">{{reasoning}}</view>
+        <view wx:if="{{summary}}" class="ms-summary">💡 {{summary}}</view>
+        <view wx:if="{{!reasoning && !summary}}" class="muted">这次没有返回说明</view>
+      </view>
+    </view>
+
+    <view class="ms-actions">
+      <view class="btn btn-ghost" bindtap="reset">重新拍</view>
+      <view class="btn {{saving ? 'btn-loading' : ''}}" bindtap="confirm">{{saving ? '保存中…' : '确认记入'}} {{label}}</view>
+    </view>
+  </block>
+
+  <!-- 失败 -->
+  <view wx:if="{{stage === 'error'}}" class="card ms-err">
+    <view class="ms-err-ic">!</view>
+    <view class="ms-err-t">{{errorMsg}}</view>
+    <view class="ms-err-h">{{errorHint}}</view>
+    <view class="ms-err-btns">
+      <view class="btn btn-ghost" bindtap="reset">重新拍</view>
+      <view class="btn" bindtap="retry">{{canRetry ? '重试一次' : '再试一次'}}</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,43 @@
+<view class="container me">
+  <view class="card card-tap me-card" bindtap="goProfile">
+    <view class="row gap12">
+      <view class="avatar">{{initial}}</view>
+      <view class="flex1">
+        <view class="me-name">{{name}}</view>
+        <view class="item-sub">{{subText}}</view>
+      </view>
+      <view class="head-link">编辑 ›</view>
+    </view>
+
+    <view wx:if="{{loaded}}" class="weight-row">
+      <view class="flex1">
+        <view class="lbl">当前体重</view>
+        <view class="val">{{weight}}<text class="val-small">kg</text></view>
+      </view>
+      <view class="weight-arrow">→</view>
+      <view class="flex1 right">
+        <view class="lbl">目标体重</view>
+        <view class="val">{{targetWeight}}<text class="val-small">kg</text></view>
+      </view>
+    </view>
+
+    <view wx:if="{{loaded}}" class="sub mt12">每日热量区间 {{goals.lower}}–{{goals.upper}} kcal · 目标 {{goalTypeText}}</view>
+  </view>
+
+  <view class="group-title">设置</view>
+  <view class="list">
+    <view wx:for="{{menus}}" wx:key="key" class="item" data-url="{{item.url}}" bindtap="onMenu">
+      <view class="ic">{{item.icon}}</view>
+      <view class="item-body">
+        <view class="item-name">{{item.name}}</view>
+        <view class="item-sub">{{item.desc}}</view>
+      </view>
+      <view class="item-right muted">›</view>
+    </view>
+  </view>
+
+  <view class="me-foot">
+    <view class="small muted center">今天身体怎么样 · v{{version}}</view>
+    <view class="small muted center" style="margin-top: 8rpx">数据保存在你自己的云数据库</view>
+  </view>
+</view>

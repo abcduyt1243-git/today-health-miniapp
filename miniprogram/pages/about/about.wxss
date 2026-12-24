@@ -1,0 +1,102 @@
+.about {
+  padding: 0 32rpx 60rpx;
+}
+
+.about-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 56rpx 0 40rpx;
+}
+.about-logo {
+  width: 144rpx;
+  height: 144rpx;
+  border-radius: 44rpx;
+  background: var(--soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 68rpx;
+  box-shadow: 0 16rpx 40rpx rgba(16, 185, 129, 0.14);
+}
+.about-name {
+  font-size: 40rpx;
+  font-weight: 700;
+  letter-spacing: -0.5rpx;
+  margin-top: 24rpx;
+}
+.about-ver {
+  font-size: 22rpx;
+  color: var(--muted);
+  margin-top: 10rpx;
+}
+
+.about-sec {
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--muted);
+  margin: 36rpx 0 14rpx 8rpx;
+}
+
+.about-card {
+  padding: 28rpx 30rpx;
+}
+.about-p {
+  font-size: 26rpx;
+  line-height: 1.75;
+  color: var(--text);
+}
+.about-p + .about-p {
+  margin-top: 16rpx;
+}
+
+.about-actions {
+  margin-top: 48rpx;
+}
+.about-foot {
+  margin-top: 28rpx;
+}
+
+/* 更新日志 */
+.log-i + .log-i {
+  margin-top: 26rpx;
+  padding-top: 26rpx;
+  border-top: 1rpx solid var(--border);
+}
+.log-top {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+.log-v {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: var(--primary);
+}
+.log-t {
+  font-size: 26rpx;
+  font-weight: 600;
+  flex: 1;
+  min-width: 200rpx;
+}
+.log-d {
+  font-size: 21rpx;
+  color: var(--muted);
+}
+.log-li {
+  font-size: 24rpx;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin-top: 10rpx;
+  padding-left: 4rpx;
+}
+.log-more {
+  margin-top: 26rpx;
+  padding-top: 22rpx;
+  border-top: 1rpx solid var(--border);
+  text-align: center;
+  font-size: 24rpx;
+  color: var(--primary);
+  font-weight: 600;
+}

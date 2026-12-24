@@ -1,0 +1,83 @@
+<view class="container stats">
+  <view class="stats-head">
+    <view class="flex1">
+      <view class="stats-title">最近 {{range}} 天</view>
+      <view class="stats-sub">{{startText}} – {{endText}} · 区间 {{goals.lower}}–{{goals.upper}} kcal</view>
+    </view>
+    <view class="head-link" bindtap="goGoals">目标 ›</view>
+  </view>
+
+  <view class="seg mt16">
+    <view class="seg-item {{range === 7 ? 'on' : ''}}" data-n="7" bindtap="onRange">近 7 天</view>
+    <view class="seg-item {{range === 30 ? 'on' : ''}}" data-n="30" bindtap="onRange">近 30 天</view>
+  </view>
+
+  <view class="grid2 mt24">
+    <view class="card">
+      <view class="lbl">日均热量</view>
+      <view class="val">{{avgKcal}}<text class="val-small">kcal</text></view>
+      <view class="sub">{{recordedDays}} 天有记录</view>
+    </view>
+    <view class="card">
+      <view class="lbl">未超上限</view>
+      <view class="val">{{underDays}}<text class="val-small">天</text></view>
+      <view class="sub">共 {{recordedDays}} 天有记录</view>
+    </view>
+  </view>
+
+  <view class="card mt24">
+    <view class="between">
+      <view class="lbl">每日热量</view>
+      <view class="legend">
+        <view class="legend-dot"></view>
+        <text class="small muted">区间内</text>
+        <view class="legend-dot over"></view>
+        <text class="small muted">超上限</text>
+      </view>
+    </view>
+    <view class="chart">
+      <view class="plot">
+        <view class="upper-line" style="bottom: {{upperY}}rpx"></view>
+        <view class="bars">
+          <view wx:for="{{days}}" wx:key="date" class="col">
+            <view class="col-bar {{item.over ? 'over' : ''}} {{item.empty ? 'is-empty' : ''}}" style="height: {{item.h}}rpx"></view>
+          </view>
+        </view>
+      </view>
+      <view class="axis">
+        <view wx:for="{{days}}" wx:key="date" class="axis-x">{{item.showLabel ? item.short : ''}}</view>
+      </view>
+    </view>
+    <view wx:if="{{!hasKcal}}" class="empty">这段时间还没有饮食记录</view>
+  </view>
+
+  <view class="card mt24">
+    <view class="between">
+      <view class="lbl">体重趋势</view>
+      <view class="small muted">{{weightText}}</view>
+    </view>
+    <view wx:if="{{weights.length}}" class="wchart">
+      <view wx:for="{{weights}}" wx:key="date" class="wcol">
+        <view class="wkg">{{item.kg}}</view>
+        <view class="wbar-wrap"><view class="wbar" style="height: {{item.h}}rpx"></view></view>
+        <view class="wdate">{{item.short}}</view>
+      </view>
+    </view>
+    <view wx:else class="empty">还没有体重记录</view>
+  </view>
+
+  <view class="grid2 mt24">
+    <view class="card">
+      <view class="lbl">睡眠</view>
+      <view class="val {{sleepEmpty ? 'val-na' : ''}}">{{sleepValue}}</view>
+      <view class="sub">{{sleepText}}</view>
+    </view>
+    <view class="card">
+      <view class="lbl">运动</view>
+      <view class="val {{workoutEmpty ? 'val-na' : ''}}">{{workoutValue}}</view>
+      <view class="sub">{{workoutText}}</view>
+    </view>
+  </view>
+
+  <view class="bottom-gap"></view>
+</view>

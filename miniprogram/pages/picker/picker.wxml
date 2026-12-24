@@ -1,0 +1,35 @@
+<view class="container picker">
+  <view class="search-wrap">
+    <input class="search" placeholder="搜索食物 / 品牌" value="{{q}}" bindinput="onSearch" confirm-type="search" />
+    <view class="search-add" bindtap="newFood">＋</view>
+  </view>
+
+  <view class="seg mt16">
+    <view wx:for="{{tabs}}" wx:key="key" class="seg-item {{tab === item.key ? 'on' : ''}}" data-v="{{item.key}}" bindtap="setTab">{{item.label}}</view>
+  </view>
+
+  <view wx:if="{{tab === 'cat'}}" class="chips">
+    <view wx:for="{{cats}}" wx:key="*this" class="chip {{cat === item ? 'on' : ''}}" data-v="{{item}}" bindtap="setCat">{{item}}</view>
+  </view>
+
+  <view wx:if="{{list.length}}" class="list">
+    <view wx:for="{{list}}" wx:key="_id" class="item" data-id="{{item._id}}" bindtap="pick">
+      <view class="flex1">
+        <view class="item-name">
+          {{item.name}}
+          <text wx:if="{{item.brand}}" class="tag tag-gray">{{item.brand}}</text>
+          <text wx:if="{{item.layer === 'family'}}" class="tag tag-family">家庭</text>
+          <text wx:elif="{{item.isCustom}}" class="tag">我的</text>
+        </view>
+        <view class="item-sub">每 100g · 蛋白 {{item.protein}}g · 脂肪 {{item.fat}}g · 碳水 {{item.carb}}g</view>
+      </view>
+      <view class="item-right">{{item.kcal}}<text class="val-small"> kcal</text></view>
+    </view>
+  </view>
+
+  <view wx:else class="empty">没有找到食物，点右上角 ＋ 新建</view>
+
+  <view class="picker-foot">
+    <text class="muted small" bindtap="goMyFoods">管理我的食物库 ›</text>
+  </view>
+</view>

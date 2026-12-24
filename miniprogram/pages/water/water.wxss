@@ -1,0 +1,123 @@
+.water {
+  padding: 0 32rpx 60rpx;
+}
+
+.w-head {
+  display: flex;
+  align-items: center;
+  padding-top: 24rpx;
+}
+.w-date {
+  font-size: 36rpx;
+  font-weight: 700;
+  letter-spacing: -0.5rpx;
+}
+.w-sub {
+  font-size: 22rpx;
+  color: var(--muted);
+  margin-top: 8rpx;
+}
+.pill {
+  padding: 12rpx 24rpx;
+  border-radius: 999rpx;
+  background: var(--soft);
+  color: var(--primary);
+  font-size: 22rpx;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.big-unit {
+  font-size: 26rpx;
+  font-weight: 400;
+  color: var(--muted);
+  margin-left: 8rpx;
+}
+
+.cups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 24rpx;
+}
+.cup {
+  width: 44rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.cup-body {
+  width: 40rpx;
+  height: 54rpx;
+  border-radius: 8rpx 8rpx 14rpx 14rpx;
+  background: var(--track);
+  border: 1rpx solid var(--border);
+}
+.cup.on .cup-body {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+.cup-no {
+  font-size: 18rpx;
+  color: var(--muted);
+  margin-top: 6rpx;
+}
+
+.quick {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 28rpx;
+}
+.quick-btn {
+  flex: 1;
+  height: 88rpx;
+  border-radius: 24rpx;
+  background: var(--card);
+  border: 1rpx solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--primary);
+}
+.quick-btn:active {
+  background: var(--soft);
+}
+
+.sec-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.del {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 34rpx;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sheet-card {
+  margin: 0 32rpx;
+}
+.sheet-tip {
+  margin: 16rpx 32rpx 0;
+}
+.sheet-actions {
+  display: flex;
+  gap: 20rpx;
+  padding: 0 32rpx;
+  margin-top: 24rpx;
+}
+.sheet-btn {
+  flex: 1;
+  margin: 0;
+  height: 88rpx;
+}

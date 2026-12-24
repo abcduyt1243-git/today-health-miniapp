@@ -1,0 +1,38 @@
+<view class="container portion" wx:if="{{food}}">
+  <view class="p-food">
+    <view class="p-name">{{food.name}}</view>
+    <view class="p-sub">每 100g · {{food.kcal}} kcal · 蛋白 {{food.protein}}g · 脂肪 {{food.fat}}g · 碳水 {{food.carb}}g</view>
+  </view>
+
+  <view class="p-num">{{grams}}<text class="p-unit">克</text></view>
+  <view class="p-kcal">≈ {{kcal}} kcal</view>
+  <view class="p-macro">蛋白 {{protein}}g · 脂肪 {{fat}}g · 碳水 {{carb}}g</view>
+
+  <view class="quick">
+    <view wx:for="{{quick}}" wx:key="label" class="quick-btn" data-g="{{item.grams}}" bindtap="pickQuick">{{item.label}}</view>
+    <view class="quick-btn" data-g="50" bindtap="pickQuick">50g</view>
+    <view class="quick-btn" data-g="100" bindtap="pickQuick">100g</view>
+  </view>
+
+  <view class="lbl mt24">记到哪一餐</view>
+  <view class="seg mt12">
+    <view wx:for="{{meals}}" wx:key="key" class="seg-item {{meal === item.key ? 'on' : ''}}" data-v="{{item.key}}" bindtap="pickMeal">{{item.label}}</view>
+  </view>
+
+  <view class="keypad">
+    <view class="key" data-k="1" bindtap="onKey">1</view>
+    <view class="key" data-k="2" bindtap="onKey">2</view>
+    <view class="key" data-k="3" bindtap="onKey">3</view>
+    <view class="key" data-k="4" bindtap="onKey">4</view>
+    <view class="key" data-k="5" bindtap="onKey">5</view>
+    <view class="key" data-k="6" bindtap="onKey">6</view>
+    <view class="key" data-k="7" bindtap="onKey">7</view>
+    <view class="key" data-k="8" bindtap="onKey">8</view>
+    <view class="key" data-k="9" bindtap="onKey">9</view>
+    <view class="key" data-k="." bindtap="onKey">.</view>
+    <view class="key" data-k="0" bindtap="onKey">0</view>
+    <view class="key" data-k="del" bindtap="onKey">⌫</view>
+  </view>
+
+  <view class="btn {{saving ? 'btn-disabled' : ''}}" bindtap="save">保存记录</view>
+</view>

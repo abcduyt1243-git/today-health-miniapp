@@ -1,0 +1,100 @@
+.sync {
+  padding: 20rpx 32rpx 60rpx;
+}
+
+.sy-title {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+.sy-refresh {
+  font-size: 24rpx;
+  color: var(--primary);
+  padding: 10rpx 22rpx;
+  border-radius: 999rpx;
+  background: var(--soft);
+}
+.sy-badge {
+  display: inline-block;
+  font-size: 22rpx;
+  color: var(--primary);
+  background: var(--soft);
+  border-radius: 999rpx;
+  padding: 8rpx 20rpx;
+}
+
+.sy-field {
+  align-items: center;
+}
+.sy-value {
+  flex: 1;
+  font-size: 22rpx;
+  color: var(--text);
+  word-break: break-all;
+  line-height: 1.5;
+}
+.sy-value.mono {
+  font-family: Menlo, Consolas, monospace;
+  letter-spacing: 0.5rpx;
+}
+.sy-op {
+  font-size: 22rpx;
+  color: var(--primary);
+  margin-left: 16rpx;
+  flex-shrink: 0;
+}
+.sy-reset {
+  font-size: 22rpx;
+  color: var(--warn);
+}
+.tip {
+  font-size: 20rpx;
+  color: var(--muted);
+}
+
+.steps {
+  margin-top: 12rpx;
+}
+.step {
+  display: flex;
+  align-items: flex-start;
+  padding: 21rpx 0;
+  border-bottom: 1rpx solid var(--border);
+}
+.step:last-child {
+  border-bottom: none;
+}
+.step-n {
+  width: 40rpx;
+  height: 40rpx;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--primary);
+  font-size: 22rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 18rpx;
+  flex-shrink: 0;
+}
+.step-t {
+  font-size: 27rpx;
+  font-weight: 600;
+}
+.step-d {
+  font-size: 22rpx;
+  color: var(--muted);
+  margin-top: 8rpx;
+  line-height: 1.6;
+}
+
+.sy-note-title {
+  font-size: 27rpx;
+  font-weight: 600;
+}
+.sy-note {
+  font-size: 22rpx;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-top: 10rpx;
+}

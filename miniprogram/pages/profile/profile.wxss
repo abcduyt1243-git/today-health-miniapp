@@ -1,0 +1,28 @@
+.profile {
+  padding-bottom: 60rpx;
+}
+
+.p-head {
+  padding: 20rpx 32rpx 0;
+}
+.p-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  letter-spacing: -0.5rpx;
+}
+.p-sub {
+  font-size: 22rpx;
+  color: var(--muted);
+  margin-top: 8rpx;
+}
+
+.seg-sex {
+  width: 240rpx;
+}
+
+.tip {
+  font-size: 22rpx;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 24rpx;
+}

@@ -1,0 +1,114 @@
+<view class="container fb">
+  <view class="fb-head">
+    <view class="fb-title">批量导入食物</view>
+    <view class="fb-sub">一次选多张营养成分表照片，逐张识别，确认后一次性写入食物库</view>
+  </view>
+
+  <view class="fb-pick" bindtap="pickImages">
+    <view class="fb-pick-ic">＋</view>
+    <view class="fb-pick-t">选择照片</view>
+    <view class="fb-pick-h">相册多选或连拍，最多 10 张</view>
+  </view>
+
+  <view wx:if="{{items.length}}" class="fb-prog">
+    <view class="fb-prog-top">
+      <text>已完成 {{doneCount}}/{{items.length}}</text>
+      <text wx:if="{{running}}" class="fb-prog-run">正在识别 {{running}} 张</text>
+      <text wx:elif="{{failCount}}" class="fb-prog-fail">{{failCount}} 张失败</text>
+      <text wx:else class="fb-prog-ok">全部完成</text>
+    </view>
+    <view class="fb-bar"><view class="fb-bar-in" style="width:{{percent}}%"></view></view>
+    <view wx:if="{{failCount && !running}}" class="fb-retry-all" catchtap="retryAll">失败的重试一遍</view>
+  </view>
+
+  <view wx:if="{{items.length}}" class="list fb-list">
+    <view wx:for="{{items}}" wx:key="id" class="fb-item" data-id="{{item.id}}" bindtap="openEdit">
+      <image class="fb-thumb" src="{{item.thumb}}" mode="aspectFill" />
+      <view class="flex1">
+        <view class="fb-name">{{item.name || (item.status === 'error' ? '这张没读出来' : '识别中…')}}</view>
+        <view class="fb-meta">
+          <block wx:if="{{item.status === 'done'}}">
+            <text class="fb-kcal">{{item.kcal}} kcal</text>
+            <text wx:if="{{item.grade}}" class="tag grade g-{{item.grade}}">{{item.grade}}</text>
+            <text wx:if="{{item.verdict}}" class="tag q-{{item.score >= 80 ? 'good' : (item.score >= 60 ? 'ok' : (item.score >= 40 ? 'warn' : 'bad'))}}">{{item.verdict}} {{item.score}}</text>
+          </block>
+          <text wx:elif="{{item.status === 'error'}}" class="fb-err">{{item.err}}</text>
+          <text wx:else class="muted">{{item.statusText}}</text>
+        </view>
+      </view>
+      <view
+        wx:if="{{item.status === 'done'}}"
+        class="fb-check {{item.checked ? 'on' : ''}}"
+        data-id="{{item.id}}"
+        catchtap="toggle"
+      >{{item.checked ? '✓' : ''}}</view>
+      <view wx:if="{{item.status === 'error'}}" class="fb-retry" data-id="{{item.id}}" catchtap="retry">重试</view>
+      <view class="fb-del" data-id="{{item.id}}" catchtap="removeItem">✕</view>
+    </view>
+  </view>
+
+  <view wx:if="{{items.length}}" class="fb-tip muted small">点条目可修改名称和营养数值；取消勾选则不会导入</view>
+
+  <view wx:if="{{items.length}}" class="fb-foot">
+    <view wx:if="{{hasFamily}}" class="fb-layers">
+      <view class="fb-layer {{layer === 'mine' ? 'on' : ''}}" data-v="mine" bindtap="setLayer">存到我的食物库</view>
+      <view class="fb-layer {{layer === 'family' ? 'on' : ''}}" data-v="family" bindtap="setLayer">存到家庭共享</view>
+    </view>
+    <view wx:if="{{hasFamily}}" class="fb-layer-tip">{{layer === 'family' ? '存到家庭共享：家人添加饮食时都能搜到这些食物。' : '存到我的食物库：只有你自己能搜到。'}}</view>
+    <button class="btn" bindtap="confirmImport" loading="{{importing}}" disabled="{{!checkedCount || importing}}">
+      导入 {{checkedCount}} 种食物
+    </button>
+  </view>
+
+  <view wx:if="{{editing}}" class="mask" bindtap="closeEdit"></view>
+  <view wx:if="{{editing}}" class="sheet fb-sheet">
+    <scroll-view scroll-y class="fb-sheet-body">
+      <view class="fb-sheet-t">修改这条</view>
+
+      <view wx:if="{{editAI}}" class="fb-ai">
+        <scroll-view scroll-y class="fb-ai-scroll" scroll-top="{{aiScroll}}">
+          <view class="fb-ai-h">食物质量分析</view>
+          <view class="fb-ai-top">
+            <text class="tag grade g-{{editAI.grade}}">{{editAI.grade}}</text>
+            <text class="fb-ai-lab">Nutri-Score {{editAI.grade}}</text>
+            <text class="fb-ai-nova">· {{editAI.novaLine}}</text>
+            <text class="tag q-{{editAI.qclass}}">{{editAI.verdict}} {{editAI.score}}</text>
+          </view>
+
+          <view class="fb-ai-sum">{{editAI.summary}}</view>
+
+          <view class="fb-ai-rows">
+            <view class="fb-ai-row" wx:for="{{editAI.rows}}" wx:key="label">
+              <text class="fb-ai-rk">{{item.label}}</text>
+              <text class="fb-ai-rv">{{item.value}}<text wx:if="{{item.level}}" class="fb-ai-rl"> · {{item.level}}</text></text>
+              <text class="fb-ai-rp {{item.tone}}">{{item.pts}}</text>
+            </view>
+          </view>
+
+          <view class="fb-ai-total">{{editAI.total}}</view>
+          <view wx:if="{{editAI.proteinLine}}" class="fb-ai-note">{{editAI.proteinLine}}</view>
+          <view wx:if="{{editAI.additiveLine}}" class="fb-ai-note">{{editAI.additiveLine}}</view>
+
+          <view class="fb-ai-h fb-ai-h3">为什么这样算</view>
+          <view class="fb-ai-why">{{editAI.why}}</view>
+
+          <view class="fb-ai-h fb-ai-h2">食用建议</view>
+          <view class="fb-ai-adv-row" wx:for="{{editAI.advice}}" wx:key="label">
+            <text class="fb-ai-adv-l">{{item.label}}</text>
+            <text class="fb-ai-adv-t">{{item.text}}</text>
+          </view>
+        </scroll-view>
+      </view>
+
+      <view class="field"><text class="fb-lbl">名称</text><input class="fb-input" value="{{editForm.name}}" data-k="name" bindinput="onEditInput" /></view>
+      <view class="field"><text class="fb-lbl">能量 kcal</text><input class="fb-input" type="digit" value="{{editForm.kcal}}" data-k="kcal" bindinput="onEditInput" /></view>
+      <view class="field"><text class="fb-lbl">蛋白质 g</text><input class="fb-input" type="digit" value="{{editForm.protein}}" data-k="protein" bindinput="onEditInput" /></view>
+      <view class="field"><text class="fb-lbl">脂肪 g</text><input class="fb-input" type="digit" value="{{editForm.fat}}" data-k="fat" bindinput="onEditInput" /></view>
+      <view class="field"><text class="fb-lbl">碳水 g</text><input class="fb-input" type="digit" value="{{editForm.carb}}" data-k="carb" bindinput="onEditInput" /></view>
+    </scroll-view>
+    <view class="row gap12 fb-sheet-btns">
+      <button class="btn btn-ghost flex1" bindtap="closeEdit">取消</button>
+      <button class="btn flex1" bindtap="saveEdit">保存</button>
+    </view>
+  </view>
+</view>

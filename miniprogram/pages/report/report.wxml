@@ -1,0 +1,84 @@
+<view class="container rp">
+  <view class="seg rp-seg">
+    <view class="seg-i {{tab === 'personal' ? 'on' : ''}}" data-tab="personal" bindtap="onTab">我的</view>
+    <view class="seg-i {{tab === 'family' ? 'on' : ''}}" data-tab="family" bindtap="onTab">家庭</view>
+  </view>
+
+  <view class="rp-tip">每天 7:00 后自动生成，回顾前一天的饮食、睡眠、运动与消耗。</view>
+
+  <view wx:if="{{loading}}" class="empty">正在读取…</view>
+  <view wx:elif="{{err}}" class="empty">{{err}}</view>
+
+  <block wx:elif="{{rows.length}}">
+    <view class="rp-item" wx:for="{{rows}}" wx:key="date" data-i="{{index}}" bindtap="openRow">
+      <view class="rp-item-l">
+        <view class="rp-date">{{item.label}}</view>
+        <view class="rp-head">{{item.headline}}</view>
+      </view>
+      <view class="rp-item-r">
+        <view class="rp-v {{item.vClass}}">{{item.verdict}}</view>
+        <view class="rp-score">{{item.score}} 分</view>
+      </view>
+    </view>
+  </block>
+
+  <view wx:else class="empty">
+    <view>还没有日报</view>
+    <view class="rp-gen" bindtap="genLatest">生成{{tab === 'family' ? '今天' : '昨天'}}的日报</view>
+  </view>
+
+  <view wx:if="{{rows.length}}" class="rp-gen2" bindtap="genLatest">再生成一份最近的</view>
+
+  <!-- 详情 -->
+  <view wx:if="{{detail}}" class="mask" bindtap="closeDetail">
+    <view class="sheet rp-sheet" catchtap="noop">
+      <view class="rp-d-head">
+        <view>
+          <view class="rp-d-date">{{detail.label}}</view>
+          <view class="rp-d-headline">{{detail.json.headline}}</view>
+        </view>
+        <view class="rp-v {{detail.vClass}}">{{detail.verdict}}</view>
+      </view>
+
+      <scroll-view class="rp-d-body" scroll-y>
+        <view class="rp-sec" wx:if="{{detail.json.wins.length}}">
+          <view class="rp-sec-t">做得好的</view>
+          <view class="rp-li" wx:for="{{detail.json.wins}}" wx:key="*this">{{item}}</view>
+        </view>
+
+        <view class="rp-sec" wx:if="{{detail.json.issues.length}}">
+          <view class="rp-sec-t">要注意的</view>
+          <view class="rp-li rp-li-warn" wx:for="{{detail.json.issues}}" wx:key="*this">{{item}}</view>
+        </view>
+
+        <view class="rp-sec">
+          <view class="rp-sec-t">营养素</view>
+          <view class="rp-kv"><text>碳水</text><text>{{detail.json.macro.carb}}</text></view>
+          <view class="rp-kv"><text>蛋白质</text><text>{{detail.json.macro.protein}}</text></view>
+          <view class="rp-kv"><text>脂肪</text><text>{{detail.json.macro.fat}}</text></view>
+          <view class="rp-kv"><text>纤维</text><text>{{detail.json.macro.fiber}}</text></view>
+          <view class="rp-kv"><text>饮水</text><text>{{detail.json.macro.water}}</text></view>
+        </view>
+
+        <view class="rp-sec" wx:if="{{detail.json.actions.length}}">
+          <view class="rp-sec-t">今天做什么</view>
+          <view class="rp-act" wx:for="{{detail.json.actions}}" wx:key="*this">{{index + 1}}. {{item}}</view>
+        </view>
+
+        <view class="rp-sec" wx:if="{{detail.json.weightNote}}">
+          <view class="rp-sec-t">体重</view>
+          <view class="rp-p">{{detail.json.weightNote}}</view>
+        </view>
+        <view class="rp-sec" wx:if="{{detail.json.sleepNote}}">
+          <view class="rp-sec-t">睡眠</view>
+          <view class="rp-p">{{detail.json.sleepNote}}</view>
+        </view>
+        <view class="rp-sec" wx:if="{{detail.json.genderNote}}">
+          <view class="rp-p rp-muted">{{detail.json.genderNote}}</view>
+        </view>
+      </scroll-view>
+
+      <view class="btn" bindtap="closeDetail">知道了</view>
+    </view>
+  </view>
+</view>

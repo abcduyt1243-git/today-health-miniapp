@@ -1,0 +1,85 @@
+<view class="container goals">
+  <view class="g-head">
+    <view class="g-title">你的每日预算</view>
+    <view class="g-sub">根据基础代谢和活动水平推算，随时可以调整</view>
+  </view>
+
+  <view wx:if="{{!ready}}" class="loading">加载中…</view>
+  <view wx:if="{{ready}}" class="pad">
+    <view class="card mt24">
+      <view class="between">
+        <view>
+          <view class="lbl">基础代谢 BMR</view>
+          <view class="val">{{goals.bmr}}<text class="val-small">kcal</text></view>
+        </view>
+        <view class="right">
+          <view class="lbl">每日总消耗 TDEE</view>
+          <view class="val">{{goals.tdee}}<text class="val-small">kcal</text></view>
+        </view>
+      </view>
+      <view class="mt16">
+        <view class="kv"><text>自动估算（Mifflin-St Jeor）</text><text>{{goals.bmrAuto}} kcal</text></view>
+        <view class="kv"><text>活动系数</text><text>× {{goals.act}}</text></view>
+        <view class="kv"><text>每日缺口</text><text>{{deficitText}}</text></view>
+      </view>
+    </view>
+
+    <view class="section-lbl">基础代谢来源</view>
+    <view class="seg">
+      <view class="seg-item {{form.bmrMode === 'manual' ? '' : 'on'}}" data-v="auto" bindtap="onBmrMode">自动估算</view>
+      <view class="seg-item {{form.bmrMode === 'manual' ? 'on' : ''}}" data-v="manual" bindtap="onBmrMode">手动输入</view>
+    </view>
+
+    <view wx:if="{{form.bmrMode === 'manual'}}" class="card mt12">
+      <view class="row">
+        <view class="flex1">
+          <view class="bold">手动填 BMR</view>
+          <view class="sub">取 Apple 健康「静息能量」最近一周平均值</view>
+        </view>
+        <input class="bmr-input" type="number" value="{{form.bmrManual}}" bindinput="onBmrInput" placeholder="1600" />
+        <text class="field-unit">kcal</text>
+      </view>
+    </view>
+    <view wx:else class="tip">按 Mifflin-St Jeor 公式自动估算，改身高体重后会重新计算。</view>
+
+    <view class="section-lbl">活动水平</view>
+    <view class="chips">
+      <view wx:for="{{activityList}}" wx:key="key" class="chip {{item.on ? 'on' : ''}}" data-v="{{item.v}}" bindtap="onActivity">{{item.label}}</view>
+    </view>
+
+    <view class="section-lbl">目标</view>
+    <view class="seg">
+      <view class="seg-item {{form.goalType === 'maintain' ? '' : 'on'}}" data-v="cut" bindtap="onGoalType">减脂</view>
+      <view class="seg-item {{form.goalType === 'maintain' ? 'on' : ''}}" data-v="maintain" bindtap="onGoalType">维持体重</view>
+    </view>
+
+    <block wx:if="{{form.goalType !== 'maintain'}}">
+      <view class="section-lbl">减脂速度</view>
+      <view class="chips">
+        <view wx:for="{{rateList}}" wx:key="key" class="chip {{item.on ? 'on' : ''}}" data-v="{{item.v}}" bindtap="onRate">{{item.label}}</view>
+      </view>
+    </block>
+
+    <view class="card result mt24">
+      <view class="lbl">每日热量区间（kcal）</view>
+      <view class="range">{{goals.lower}} – {{goals.upper}}</view>
+      <view class="sub">下限必须吃到，上限尽量不超</view>
+      <view class="algo-note">{{burnText}}</view>
+      <view class="mt16">
+        <view class="kv"><text>蛋白质</text><text>至少 {{goals.proteinLow}} g</text></view>
+        <view class="kv"><text>脂肪</text><text>至少 {{goals.fatLow}} g</text></view>
+        <view class="kv"><text>碳水</text><text>{{goals.carbLow}} – {{goals.carbHigh}} g</text></view>
+        <view class="kv"><text>膳食纤维</text><text>约 {{goals.fiber}} g</text></view>
+        <view class="kv"><text>饮水</text><text>{{goals.water}} ml</text></view>
+      </view>
+    </view>
+
+    <view class="card mt24">
+      <view class="bold">算法说明</view>
+      <view class="algo-text">基础代谢采用 Mifflin-St Jeor 公式：10×体重(kg) + 6.25×身高(cm) − 5×年龄 + 5（男性）/ − 161（女性）。每日总消耗 TDEE = BMR × 活动系数。减脂期按「每周减重目标 × 1100 kcal」计算每日缺口，并保证下限不低于 BMR 的 90% 与 1200/1500 kcal 的较高值。</view>
+    </view>
+
+    <view class="btn {{saving ? 'btn-disabled' : ''}}" bindtap="save">{{saving ? '保存中…' : '保存设置'}}</view>
+    <view class="bottom-gap"></view>
+  </view>
+</view>

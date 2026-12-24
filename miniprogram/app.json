@@ -1,0 +1,59 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/onboarding/onboarding",
+    "pages/meals/meals",
+    "pages/picker/picker",
+    "pages/portion/portion",
+    "pages/meal-shot/meal-shot",
+    "pages/food-edit/food-edit",
+    "pages/water/water",
+    "pages/bowel/bowel",
+    "pages/weight/weight",
+    "pages/stats/stats",
+    "pages/me/me",
+    "pages/goals/goals",
+    "pages/profile/profile",
+    "pages/my-foods/my-foods",
+    "pages/food-batch/food-batch",
+    "pages/sync/sync",
+    "pages/report/report",
+    "pages/family/family",
+    "pages/about/about"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F3FAF6",
+    "navigationBarTitleText": "今天身体怎么样",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#F3FAF6",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#7A968C",
+    "selectedColor": "#10B981",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "今日",
+        "iconPath": "assets/tab-home.png",
+        "selectedIconPath": "assets/tab-home-on.png"
+      },
+      {
+        "pagePath": "pages/stats/stats",
+        "text": "统计",
+        "iconPath": "assets/tab-stats.png",
+        "selectedIconPath": "assets/tab-stats-on.png"
+      },
+      {
+        "pagePath": "pages/me/me",
+        "text": "我的",
+        "iconPath": "assets/tab-me.png",
+        "selectedIconPath": "assets/tab-me-on.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}
